@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PHP & MySQLi — Complete Reference</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0d0e12;
+      --surface: #14161c;
+      --surface2: #1c1f28;
+      --border: #2a2d38;
+      --border2: #363a4a;
+      --text: #e8eaf0;
+      --muted: #7a7f96;
+      --dim: #4a4f66;
+      --accent-php: #8892bf;
+      --accent-php2: #aab3d4;
+      --accent-sql: #4aff9e;
+      --accent-php-bg: #13141f;
+      --accent-sql-bg: #0d1f16;
+      --orange: #f0a050;
+      --orange-bg: #1f1608;
+      --red: #ff6b6b;
+      --red-bg: #1f0d0d;
+      --green: #4aff9e;
+      --green-bg: #0d1f16;
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'Syne', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.6; min-height: 100vh; }
+
+    /* HEADER */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(13,14,18,0.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 56px;
+    }
+    .logo { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+    .logo .php { color: var(--accent-php2); }
+    .logo .sep { color: var(--dim); }
+    .logo .sql { color: var(--accent-sql); }
+    nav { display: flex; gap: 4px; }
+    nav a {
+      color: var(--muted); text-decoration: none; font-size: 12px;
+      padding: 5px 11px; border-radius: 6px; transition: background .15s, color .15s;
+    }
+    nav a:hover { background: var(--surface2); color: var(--text); }
+    @media(max-width:600px){ nav { display:none; } }
+
+    /* HERO */
+    .hero { padding: 5rem 2rem 4rem; max-width: 920px; margin: 0 auto; border-bottom: 1px solid var(--border); }
+    .hero-label { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; margin-bottom: 1.2rem; }
+    .hero h1 .php { color: var(--accent-php2); }
+    .hero h1 .sql { color: var(--accent-sql); }
+    .hero p { color: var(--muted); max-width: 540px; font-size: 15px; line-height: 1.7; }
+    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1.5rem; }
+    .pill { font-family: var(--mono); font-size: 11px; padding: 4px 12px; border-radius: 20px; border: 1px solid; }
+    .pill-php { color: var(--accent-php2); border-color: var(--accent-php); background: var(--accent-php-bg); }
+    .pill-sql { color: var(--accent-sql); border-color: #1a5c38; background: var(--accent-sql-bg); }
+
+    /* LAYOUT */
+    .content { max-width: 920px; margin: 0 auto; padding: 0 2rem 6rem; }
+    .chapter { padding-top: 4rem; }
+    .chapter-header { display: flex; align-items: center; gap: 16px; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+    .chapter-num { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+    .chapter-title { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+    .ch-php .chapter-title { color: var(--accent-php2); }
+    .ch-sql .chapter-title { color: var(--accent-sql); }
+
+    .section { margin-bottom: 2.5rem; }
+    .section-label { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); margin-bottom: 1rem; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+    @media(max-width:700px){ .grid-2,.grid-3,.grid-4 { grid-template-columns:1fr; } }
+    @media(max-width:880px){ .grid-4 { grid-template-columns:1fr 1fr; } .grid-3 { grid-template-columns:1fr 1fr; } }
+
+    /* CARDS */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.2rem; }
+    .card h4 { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+    .card ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .card ul li { font-size: 13px; color: var(--text); line-height: 1.5; display: flex; gap: 8px; align-items: flex-start; font-family: var(--sans); }
+    .card ul li::before { content: '›'; color: var(--dim); flex-shrink: 0; margin-top: 1px; font-size: 14px; }
+
+    /* CODE */
+    .code-block { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .code-block-header { padding: 8px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; background: var(--surface2); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .d1{background:#ff5f56}.d2{background:#ffbd2e}.d3{background:#27c93f}
+    .code-label { font-family: var(--mono); font-size: 10px; color: var(--dim); margin-left: 4px; }
+    pre { padding: 1.1rem 1.2rem; font-family: var(--mono); font-size: 12.5px; line-height: 1.85; overflow-x: auto; color: #a8afc8; }
+
+    /* SYNTAX COLORS */
+    .kw  { color: #c792ea; }
+    .str { color: #c3e88d; }
+    .num { color: #f78c6c; }
+    .cmt { color: #4a4f66; font-style: italic; }
+    .fn  { color: #80cbc4; }
+    .var { color: #f07178; }
+    .sql-kw { color: #4aff9e; }
+    .sql-fn { color: #80cbc4; }
+    .sql-str{ color: #c3e88d; }
+    .sql-num{ color: #f78c6c; }
+    .tag { color: #c792ea; }
+    .prop{ color: #82aaff; }
+
+    code { font-family: var(--mono); font-size: 11.5px; background: var(--surface2); padding: 1px 6px; border-radius: 4px; color: #c3e88d; }
+
+    /* SPECIAL */
+    .note-card { background: var(--green-bg); border: 1px solid #1a3d28; border-radius: 10px; padding: 1rem 1.2rem; font-size: 13px; color: #7ad4a0; line-height: 1.7; }
+    .note-card strong { color: var(--green); font-weight: 600; }
+    .warn-card { background: var(--red-bg); border: 1px solid #3d1a1a; border-radius: 10px; padding: 1rem 1.2rem; font-size: 13px; color: #c47a7a; line-height: 1.7; }
+    .warn-card strong { color: var(--red); font-weight: 600; }
+    .tip-card { background: var(--orange-bg); border: 1px solid #3d2a10; border-radius: 10px; padding: 1rem 1.2rem; font-size: 13px; color: #c49a5a; line-height: 1.7; }
+    .tip-card strong { color: var(--orange); font-weight: 600; }
+
+    /* TABLE */
+    .ref-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .ref-table th { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 8px 12px; border-bottom: 1px solid var(--border); text-align: left; background: var(--surface2); }
+    .ref-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: top; }
+    .ref-table tr:last-child td { border-bottom: none; }
+    .ref-table td:first-child { font-family: var(--mono); font-size: 12px; color: #c3e88d; white-space: nowrap; }
+    .ref-table td:last-child { color: var(--muted); font-size: 12px; }
+
+    footer { border-top: 1px solid var(--border); padding: 2rem; text-align: center; font-size: 12px; color: var(--dim); font-family: var(--mono); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="php">PHP</span><span class="sep"> &amp; </span><span class="sql">MySQLi</span>
+  </div>
+  <nav>
+    <a href="#php-basics">Basics</a>
+    <a href="#php-functions">Functions</a>
+    <a href="#php-arrays">Arrays</a>
+    <a href="#php-oop">OOP</a>
+    <a href="#php-forms">Forms</a>
+    <a href="#mysql">MySQLi</a>
+    <a href="#crud">CRUD</a>
+    <a href="#security">Security</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-label">Complete Reference · Server-Side Development</div>
+  <h1>PHP &amp; <span class="sql">MySQLi</span><br>Everything you need<br>to build backends</h1>
+  <p>A single-page reference covering PHP syntax, functions, OOP, form handling, database connections, CRUD operations, prepared statements, and security best practices.</p>
+  <div class="pill-row">
+    <span class="pill pill-php">PHP Syntax</span>
+    <span class="pill pill-php">OOP &amp; Classes</span>
+    <span class="pill pill-php">Sessions &amp; Cookies</span>
+    <span class="pill pill-sql">MySQLi Connect</span>
+    <span class="pill pill-sql">Prepared Statements</span>
+    <span class="pill pill-sql">CRUD Operations</span>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- ═══════════ PHP CHAPTER ═══════════ -->
+  <div class="chapter ch-php" id="php-basics">
+    <div class="chapter-header">
+      <span class="chapter-num">01</span>
+      <h2 class="chapter-title">PHP — Basics</h2>
+    </div>
+
+    <!-- Syntax & Variables -->
+    <div class="section">
+      <div class="section-label">Syntax &amp; Variables</div>
+      <div class="grid-2">
+        <div class="code-block">
+          <div class="code-block-header"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-label">variables.php</span></div>
+          <pre><span class="tag">&lt;?php</span>
+<span class="cmt">// All PHP inside &lt;?php ... ?&gt;</span>
+<span class="cmt">// Variables start with $</span>
+
+<span class="var">$name</span>   = <span class="str">"Alice"</span>;    <span class="cmt">// string</span>
+<span class="var">$age</span>    = <span class="num">30</span>;         <span class="cmt">// integer</span>
+<span class="var">$price</span>  = <span class="num">9.99</span>;      <span class="cmt">// float</span>
+<span class="var">$active</span> = <span class="kw">true</span>;      <span class="cmt">// boolean</span>
+<span class="var">$empty</span>  = <span class="kw">null</span>;      <span class="cmt">// null</span>
+
+<span class="cmt">// Constants (no $)</span>
+<span class="fn">define</span>(<span class="str">"MAX"</span>, <span class="num">100</span>);
+<span class="kw">const</span> VERSION = <span class="str">"1.0"</span>;
+
+<span class="cmt">// String concatenation</span>
+<span class="var">$hello</span> = <span class="str">"Hello, "</span> . <span class="var">$name</span> . <span class="str">"!"</span>;
+
+<span class="cmt">// String interpolation (double quotes)</span>
+<span class="var">$msg</span> = <span class="str">"Hello, <span class="var">$name</span>! Age: <span class="var">{$age}</span>"</span>;
+
+<span class="cmt">// Type checking</span>
+<span class="fn">gettype</span>(<span class="var">$age</span>);     <span class="cmt">// "integer"</span>
+<span class="fn">is_string</span>(<span class="var">$name</span>); <span class="cmt">// true</span>
+<span class="fn">is_numeric</span>(<span class="var">$age</span>); <span class="cmt">// true</span>
+<span class="fn">isset</span>(<span class="var">$name</span>);     <span class="cmt">// true if set &amp; not null</span>
+<span class="fn">empty</span>(<span class="var">$name</span>);     <span class="cmt">// true if falsy</span>
+<span class="tag">?&gt;</span></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block-header"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-label">control-flow.php</span></div>
+          <pre><span class="tag">&lt;?php</span>
+<span class="cmt">// if / elseif / else</span>
+<span class="kw">if</span> (<span class="var">$age</span> >= <span class="num">18</span>) {
+    <span class="kw">echo</span> <span class="str">"Adult"</span>;
+} <span class="kw">elseif</span> (<span class="var">$age</span> >= <span class="num">13</span>) {
+    <span class="kw">echo</span> <span class="str">"Teen"</span>;
+} <span class="kw">else</span> {
+    <span class="kw">echo</span> <span class="str">"Child"</span>;
+}
+
+<span class="cmt">// Ternary &amp; null coalescing</span>
+<span class="var">$role</span> = <span class="var">$isAdmin</span> ? <span class="str">"admin"</span> : <span class="str">"user"</span>;
+<span class="var">$val</span>  = <span class="var">$input</span> ?? <span class="str">"default"</span>; <span class="cmt">// ?? = null coalescing</span>
+
+<span class="cmt">// switch</span>
+<span class="kw">switch</span> (<span class="var">$status</span>) {
+    <span class="kw">case</span> <span class="str">"active"</span>:   <span class="kw">echo</span> <span class="str">"On"</span>;  <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="str">"inactive"</span>: <span class="kw">echo</span> <span class="str">"Off"</span>; <span class="kw">break</span>;
+    <span class="kw">default</span>:         <span class="kw">echo</span> <span class="str">"?"</span>;
+}
+
+<span class="cmt">// match (PHP 8+, strict, returns value)</span>
+<span class="var">$label</span> = <span class="kw">match</span>(<span class="var">$status</span>) {
+    <span class="str">"active"</span>   => <span class="str">"Online"</span>,
+    <span class="str">"inactive"</span> => <span class="str">"Offline"</span>,
+    <span class="kw">default</span>    => <span class="str">"Unknown"</span>,
+};
+<span class="tag">?&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loops -->
+    <div class="section">
+      <div class="section-label">Loops</div>
+      <div class="code-block">
+        <div class="code-block-header"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-label">loops.php</span></div>
+        <pre><span class="tag">&lt;?php</span>
+<span class="cmt">// for loop</span>
+<span class="kw">for</span> (<span class="var">$i</span> = <span class="num">0</span>; <span class="var">$i</span> < <span class="num">5</span>; <span class="var">$i</span>++) {
+    <span class="kw">echo</span> <span class="var">$i</span>;
+}
+
+<span class="cmt">// while loop</span>
+<span class="var">$i</span> = <span class="num">0</span>;
+<span class="kw">while</span> (<span class="var">$i</span> < <span class="num">5</span>) { <span class="kw">echo</span> <span class="var">$i</span>++; }
+
+<span class="cmt">// do...while (runs at least once)</span>
+<span class="kw">do</span> { <span class="kw">echo</span> <span class="var">$i</span>; <span class="var">$i</span>++; } <span class="kw">while</span> (<span class="var">$i</span> < <span class="num">5</span>);
+
+<span class="cmt">// foreach — best for arrays</span>
+<span class="var">$fruits</span> = [<span class="str">"apple"</span>, <span class="str">"mango"</span>, <span class="str">"banana"</span>];
+<span class="kw">foreach</span> (<span class="var">$fruits</span> <span class="kw">as</span> <span class="var">$fruit</span>) {
+    <span class="kw">echo</span> <span class="var">$fruit</span>;
+}
+
+<span class="cmt">// foreach with key => value</span>
+<span class="var">$user</span> = [<span class="str">"name"</span> => <span class="str">"Alice"</span>, <span class="str">"age"</span> => <span class="num">30</span>];
+<span class="kw">foreach</span> (<span class="var">$user</span> <span class="kw">as</span> <span class="var">$key</span> => <span class="var">$value</span>) {
+    <span class="kw">echo</span> <span class="str">"<span class="var">$key</span>: <span class="var">$value</span>"</span>;
+}
+
+<span class="cmt">// break = exit loop, continue = skip to next iteration</span>
+<span class="tag">?&gt;</span></pre>
+      </div>
+    </div>
+
+    <!-- String Functions -->
+    <div class="section">
+      <div class="section-label">String Functions</div>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Common String Functions</h4>
+          <ul>
+            <li><code>strlen($s)</code> — length of string</li>
+            <li><code>strtolower($s)</code> / <code>strtoupper($s)</code></li>
+            <li><code>trim($s)</code> — remove whitespace</li>
+            <li><code>str_replace("a","b",$s)</code></li>
+            <li><code>strpos($s, "find")</code> — position or false</li>
+            <li><code>substr($s, 0, 10)</code> — slice string</li>
+            <li><code>explode(",", $s)</code> — split to array</li>
+            <li><code>implode(", ", $arr)</code> — join array</li>
+            <li><code>str_contains($s, "x")</code> — PHP 8+</li>
+            <li><code>str_starts_with($s, "x")</code></li>
+            <li><code>nl2br($s)</code> — newlines to &lt;br&gt;</li>
+            <li><code>htmlspecialchars($s)</code> — XSS safe output</li>
+            <li><code>number_format($n, 2)</code> — format number</li>
+          </ul>
+        </div>
+        <div class="code-block">
+          <div class="code-block-header"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-label">strings.php</span></div>
+          <pre><span class="tag">&lt;?php</span>
+<span class="var">$s</span> = <span class="str">"  Hello, World!  "</span>;
+
+<span class="fn">strlen</span>(<span class="var">$s</span>);               <span class="cmt">// 18</span>
+<span class="fn">trim</span>(<span class="var">$s</span>);                 <span class="cmt">// "Hello, World!"</span>
+<span class="fn">strtoupper</span>(<span class="var">$s</span>);           <span class="cmt">// "HELLO, WORLD!"</span>
+<span class="fn">str_replace</span>(<span class="str">"World"</span>, <span class="str">"PHP"</span>, <span class="var">$s</span>);
+<span class="fn">substr</span>(<span class="var">$s</span>, <span class="num">7</span>, <span class="num">5</span>);          <span class="cmt">// "World"</span>
+<span class="fn">strpos</span>(<span class="var">$s</span>, <span class="str">"World"</span>);       <span class="cmt">// 7</span>
+
+<span class="cmt">// Split &amp; Join</span>
+<span class="var">$parts</span> = <span class="fn">explode</span>(<span class="str">","</span>, <span class="str">"a,b,c"</span>); <span class="cmt">// ["a","b","c"]</span>
+<span class="fn">implode</span>(<span class="str">" | "</span>, <span class="var">$parts</span>);        <span class="cmt">// "a | b | c"</span>
+
+<span class="cmt">// ALWAYS escape before output</span>
+<span class="kw">echo</span> <span class="fn">htmlspecialchars</span>(<span class="var">$userInput</span>);
+
+<span class="cmt">// sprintf — formatted strings</span>
+<span class="var">$msg</span> = <span class="fn">sprintf</span>(<span class="str">"Price: $%.2f"</span>, <span class="num">9.5</span>);
+<span class="tag">?&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ PHP FUNCTIONS & ARRAYS ═══════════ -->
+  <div class="chapter ch-php" id="php-functions">
+    <div class="chapter-header">
+      <span class="chapter-num">02</span>
+      <h2 class="chapter-title">Functions &amp; Arrays</h2>
+    </div>
+
+    <!-- Functions -->
+    <div class="section">
+      <div class="section-label">Functions</div>
+      <div class="grid-2">
+        <div class="code-block">
+          <div class="code-block-header"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-label">functions.php</span></div>
+          <pre><span class="tag">&lt;?php</span>
+<span class="cmt">// Basic function</span>
+<span class="kw">function</span> <span class="fn">greet</span>(<span class="var">$name</span>) {
+    <span class="kw">return</span> <span class="str">"Hello, <span class="var">$name</span>!"</span>;
+}
+
+<span class="cmt">// Default parameters</span>
+<span class="kw">function</span> <span class="fn">greet</span>(<span class="var">$name</span> = <span class="str">"World"</span>) {
+    <span class="kw">return</span> <span class="str">"Hello, <span class="var">$name</span>!"</span>;
+}
+
+<span class="cmt">// Type declarations (PHP 7+)</span>
+<span class="kw">function</span> <span class="fn">add</span>(<span class="kw">int</span> <span class="var">$a</span>, <span class="kw">int</span> <span class="var">$b</span>): <span class="kw">int</span> {
+    <span class="kw">return</span> <span class="var">$a</span> + <span class="var">$b</span>;
+}
+
+<span class="cmt">// Nullable type</span>
+<span class="kw">function</span> <span class="fn">find</span>(<span class="kw">int</span> <span class="var">$id</span>): ?<span class="kw">string</span> {
+    <span class="kw">return</span> <span class="kw">null</span>; <span class="cmt">// or a string</span>
+}
+
+<span class="cmt">// Pass by reference</span>
+<span class="kw">function</span> <span class="fn">double</span>(&amp;<span class="var">$n</span>) { <span class="var">$n</span> *= <span class="num">2</span>; }
+<span class="fn">double</span>(<span class="var">$val</span>); <span class="cmt">// $val is changed</span>
+
+<span class="cmt">// Variadic (variable args)</span>
+<span class="kw">function</span> <span class="fn">sum</span>(<span class="kw">int</span> ...<span class="var">$nums</span>): <span class="kw">int</span> {
+    <span class="kw">return</span> <span class="fn">array_sum</span>(<span class="var">$nums</span>);
+}
+<span class="fn">sum</span>(<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>); <span class="cmt">// 6</span>
+<span class="tag">?&gt;</span></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block-header"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-label">closures.php</span></div>
+          <pre><span class="tag">&lt;?php</span>
+<span class="cmt">// Anonymous function</span>
+<span class="var">$greet</span> = <span class="kw">function</span>(<span class="var">$name</span>) {
+    <span class="kw">return</span> <span class="str">"Hello, <span class="var">$name</span>!"</span>;
+};
+<span class="kw">echo</span> <span class="var">$greet</span>(<span class="str">"Alice"</span>);
+
+<span class="cmt">// Arrow function (PHP 7.4+, auto-captures outer)</span>
+<span class="var">$multiply</span> = <span class="fn">fn</span>(<span class="var">$x</span>) => <span class="var">$x</span> * <span class="num">2</span>;
+
+<span class="cmt">// use to capture outer variables</span>
+<span class="var">$prefix</span> = <span class="str">"Mr."</span>;
+<span class="var">$greet</span> = <span class="kw">function</span>(<span class="var">$name</span>) <span class="kw">use</span> (<span class="var">$prefix</span>) {
+    <span class="kw">return</span> <span class="str">"<span class="var">$prefix</span> <span class="var">$name</span>"</span>;
+};
+
+<span class="cmt">// Useful built-in higher-order functions</span>
+<span class="var">$nums</span> = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>];
+
+<span class="fn">array_map</span>(<span class="fn">fn</span>(<span class="var">$n</span>) => <span class="var">$n</span> * <span class="num">2</span>, <span class="var">$nums</span>);
+<span class="fn">array_filter</span>(<span class="var">$nums</span>, <span class="fn">fn</span>(<span class="var">$n</span>) => <span class="var">$n</span> > <span class="num">2</span>);
+<span class="fn">array_reduce</span>(<span class="var">$nums</span>, <span class="fn">fn</span>(<span class="var">$carry</span>, <span class="var">$n</span>) =>
+    <span class="var">$carry</span> + <span class="var">$n</span>, <span class="num">0</span>); <span class="cmt">// sum</span>
+<span class="fn">usort</span>(<span class="var">$nums</span>, <span class="fn">fn</span>(<span class="var">$a</span>, <span class="var">$b</span>) => <span class="var">$a</span> - <span class="var">$b</span>);
+<span class="tag">?&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Arrays -->
+    <div class="section" id="php-arrays">
+      <div class="section-label">Arrays</div>
+      <div class="grid-2">
+        <div class="code-block">
+          <div class="code-block-header"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-label">arrays.php</span></div>
+          <pre><span class="tag">&lt;?php</span>
+<span class="cmt">// Indexed array</span>
+<span class="var">$fruits</span> = [<span class="str">"apple"</span>, <span class="str">"mango"</span>, <span class="str">"banana"</span>];
+<span class="var">$fruits</span>[<span class="num">0</span>];  <span class="cmt">// "apple"</span>
+
+<span class="cmt">// Associative array (like a dict/map)</span>
+<span class="var">$user</span> = [
+    <span class="str">"name"</span> => <span class="str">"Alice"</span>,
+    <span class="str">"age"</span>  => <span class="num">30</span>,
+    <span class="str">"role"</span> => <span class="str">"admin"</span>,
+];
+<span class="var">$user</span>[<span class="str">"name"</span>];  <span class="cmt">// "Alice"</span>
+
+<span class="cmt">// Multidimensional</span>
+<span class="var">$users</span> = [
+    [<span class="str">"name"</span> => <span class="str">"Alice"</span>, <span class="str">"age"</span> => <span class="num">30</span>],
+    [<span class="str">"name"</span> => <span class="str">"Bob"</span>,   <span class="str">"age"</span> => <span class="num">25</span>],
+];
+<span class="var">$users</span>[<span class="num">0</span>][<span class="str">"name"</span>]; <span class="cmt">// "Alice"</span>
+
+<span class="cmt">// Add / remove</span>
+<span class="var">$fruits</span>[] = <span class="str">"grape"</span>;       <span class="cmt">// append</span>
+<span class="fn">array_push</span>(<span class="var">$fruits</span>, <span class="str">"kiwi"</span>);
+<span class="fn">array_pop</span>(<span class="var">$fruits</span>);        <span class="cmt">// remove last</span>
+<span class="fn">array_shift</span>(<span class="var">$fruits</span>);      <span class="cmt">// remove first</span>
+<span class="fn">unset</span>(<span class="var">$fruits</span>[<span class="num">0</span>]);         <span class="cmt">// remove by key</span>
+<span class="tag">?&gt;</span></pre>
+        </div>
+        <div class="card">
+          <h4>Array Functions</h4>
+          <ul>
+            <li><code>count($arr)</code> — number of elements</li>
+            <li><code>in_array("x", $arr)</code> — check if value exists</li>
+            <li><code>array_key_exists("k", $arr)</code></li>
+            <li><code>array_keys($arr)</code> — get all keys</li>
+            <li><code>array_values($arr)</code> — reindex</li>
+            <li><code>array_merge($a, $b)</code> — combine</li>
+            <li><code>array_unique($arr)</code> — remove duplicates</li>
+            <li><code>array_flip($arr)</code> — swap keys &amp; values</li>
+            <li><code>array_slice($arr, 1, 3)</code> — extract portion</li>
+            <li><code>array_splice($arr, 1, 1, ["x"])</code> — insert/remove</li>
+            <li><code>sort($arr)</code> — sort ascending</li>
+            <li><code>rsort($arr)</code> — sort descending</li>
+            <li><code>ksort($arr)</code> — sort by key</li>
+            <li><code>array_search("x", $arr)</code> — find key of value</li>
+            <li><code>array_chunk($arr, 2)</code> — split into groups</li>
+            <li><code>array_column($users, "name")</code></li>
+            <li><code>array_sum($arr)</code> — sum all values</li>
+            <li><code>array_combine($keys, $vals)</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ OOP ═══════════ -->
+  <div class="chapter ch-php" id="php-oop">
+    <div class="chapter-header">
+      <span class="chapter-num">03</span>
+      <h2 class="chapter-title">OOP — Classes &amp; Objects</h2>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Classes, Properties &amp; Methods</div>
+      <div class="code-block">
+        <div class="code-block-header"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-label">class.php</span></div>
+        <pre><span class="tag">&lt;?php</span>
+<span class="kw">class</span> User {
+    <span class="cmt">// Properties (visibility: public/protected/private)</span>
+    <span class="kw">public</span> <span class="kw">string</span> <span class="var">$name</span>;
+    <span class="kw">private</span> <span class="kw">int</span> <span class="var">$age</span>;
+    <span class="kw">protected</span> <span class="kw">string</span> <span class="var">$role</span>;
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">int</span> <span class="var">$count</span> = <span class="num">0</span>;  <span class="cmt">// class-level</span>
+
+    <span class="cmt">// Constructor</span>
+    <span class="kw">public function</span> <span class="fn">__construct</span>(<span class="kw">string</span> <span class="var">$name</span>, <span class="kw">int</span> <span class="var">$age</span>) {
+        <span class="var">$this</span>->name = <span class="var">$name</span>;
+        <span class="var">$this</span>->age  = <span class="var">$age</span>;
+        self::<span class="var">$count</span>++;
+    }
+
+    <span class="cmt">// Method</span>
+    <span class="kw">public function</span> <span class="fn">greet</span>(): <span class="kw">string</span> {
+        <span class="kw">return</span> <span class="str">"Hi, I'm <span class="var">{$this->name}</span>"</span>;
+    }
+
+    <span class="cmt">// Getters &amp; setters</span>
+    <span class="kw">public function</span> <span class="fn">getAge</span>(): <span class="kw">int</span>         { <span class="kw">return</span> <span class="var">$this</span>->age; }
+    <span class="kw">public function</span> <span class="fn">setAge</span>(<span class="kw">int</span> <span class="var">$age</span>): <span class="kw">void</span> { <span class="var">$this</span>->age = <span class="var">$age</span>; }
+
+    <span class="cmt">// Static method</span>
+    <span class="kw">public static function</span> <span class="fn">getCount</span>(): <span class="kw">int</span> { <span class="kw">return</span> self::<span class="var">$count</span>; }
+}
+
+<span class="cmt">// Inheritance</span>
+<span class="kw">class</span> Admin <span class="kw">extends</span> User {
+    <span class="kw">public function</span> <span class="fn">__construct</span>(<span class="kw">string</span> <span class="var">$name</span>) {
+        <span class="kw">parent</span>::<span class="fn">__construct</span>(<span class="var">$name</span>, <span class="num">0</span>);
+        <span class="var">$this</span>->role = <span class="str">"admin"</span>;
+    }
+    <span class="cmt">// Override method</span>
+    <span class="kw">public function</span> <span class="fn">greet</span>(): <span class="kw">string</span> {
+        <span class="kw">return</span> <span class="str">"[ADMIN] "</span> . <span class="kw">parent</span>::<span class="fn">greet</span>();
+    }
+}
+
+<span class="cmt">// Usage</span>
+<span class="var">$user</span> = <span class="kw">new</span> User(<span class="str">"Alice"</span>, <span class="num">30</span>);
+<span class="kw">echo</span> <span class="var">$user</span>-><span class="fn">greet</span>();
+User::<span class="fn">getCount</span>();  <span class="cmt">// static call</span>
+<span class="tag">?&gt;</span></pre>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Interfaces, Abstract &amp; Traits</div>
+      <div class="grid-2">
+        <div class="code-block">
+          <div class="code-block-header"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-label">interface.php</span></div>
+          <pre><span class="tag">&lt;?php</span>
+<span class="cmt">// Interface — contract (all must be implemented)</span>
+<span class="kw">interface</span> Drawable {
+    <span class="kw">public function</span> <span class="fn">draw</span>(): <span class="kw">string</span>;
+    <span class="kw">public function</span> <span class="fn">area</span>(): <span class="kw">float</span>;
+}
+
+<span class="cmt">// Abstract class — partial implementation</span>
+<span class="kw">abstract class</span> Shape {
+    <span class="kw">abstract public function</span> <span class="fn">area</span>(): <span class="kw">float</span>;
+    <span class="kw">public function</span> <span class="fn">describe</span>(): <span class="kw">string</span> {
+        <span class="kw">return</span> <span class="str">"Area: "</span> . <span class="var">$this</span>-><span class="fn">area</span>();
+    }
+}
+
+<span class="kw">class</span> Circle <span class="kw">extends</span> Shape <span class="kw">implements</span> Drawable {
+    <span class="kw">public function</span> <span class="fn">__construct</span>(<span class="kw">private float</span> <span class="var">$r</span>) {}
+    <span class="kw">public function</span> <span class="fn">area</span>(): <span class="kw">float</span> { <span class="kw">return</span> M_PI * <span class="var">$this</span>->r ** <span class="num">2</span>; }
+    <span class="kw">public function</span> <span class="fn">draw</span>(): <span class="kw">string</span> { <span class="kw">return</span> <span class="str">"⬤"</span>; }
+}
+<span class="tag">?&gt;</span></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block-header"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-label">traits.php</span></div>
+          <pre><span class="tag">&lt;?php</span>
+<span class="cmt">// Traits — reusable code blocks (like mixins)</span>
+<span class="kw">trait</span> Timestamps {
+    <span class="kw">private</span> <span class="kw">string</span> <span class="var">$createdAt</span>;
+    <span class="kw">public function</span> <span class="fn">setCreatedAt</span>(): <span class="kw">void</span> {
+        <span class="var">$this</span>->createdAt = <span class="fn">date</span>(<span class="str">"Y-m-d H:i:s"</span>);
+    }
+    <span class="kw">public function</span> <span class="fn">getCreatedAt</span>(): <span class="kw">string</span> {
+        <span class="kw">return</span> <span class="var">$this</span>->createdAt;
+    }
+}
+
+<span class="kw">class</span> Post {
+    <span class="kw">use</span> Timestamps; <span class="cmt">// include the trait</span>
+    <span class="kw">public function</span> <span class="fn">__construct</span>(<span class="kw">public string</span> <span class="var">$title</span>) {
+        <span class="var">$this</span>-><span class="fn">setCreatedAt</span>();
+    }
+}
+
+<span class="cmt">// instanceof check</span>
+<span class="var">$p</span> = <span class="kw">new</span> Post(<span class="str">"Hello"</span>);
+<span class="var">$p</span> <span class="kw">instanceof</span> Post; <span class="cmt">// true</span>
+<span class="tag">?&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ FORMS & SESSION ═══════════ -->
+  <div class="chapter ch-php" id="php-forms">
+    <div class="chapter-header">
+      <span class="chapter-num">04</span>
+      <h2 class="chapter-title">Forms, Sessions &amp; Cookies</h2>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Form Handling</div>
+      <div class="grid-2">
+        <div class="code-block">
+          <div class="code-block-header"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-label">form-handle.php</span></div>
+          <pre><span class="tag">&lt;?php</span>
+<span class="cmt">// $_GET  — form method="get" or URL params</span>
+<span class="cmt">// $_POST — form method="post"</span>
+
+<span class="kw">if</span> (<span class="var">$_SERVER</span>[<span class="str">"REQUEST_METHOD"</span>] === <span class="str">"POST"</span>) {
+
+    <span class="cmt">// Read &amp; sanitize input</span>
+    <span class="var">$name</span>  = <span class="fn">trim</span>(<span class="var">$_POST</span>[<span class="str">"name"</span>] ?? <span class="str">""</span>);
+    <span class="var">$email</span> = <span class="fn">filter_input</span>(INPUT_POST, <span class="str">"email"</span>,
+                          FILTER_SANITIZE_EMAIL);
+    <span class="var">$age</span>   = <span class="fn">filter_input</span>(INPUT_POST, <span class="str">"age"</span>,
+                          FILTER_VALIDATE_INT);
+
+    <span class="cmt">// Validate</span>
+    <span class="var">$errors</span> = [];
+    <span class="kw">if</span> (<span class="fn">empty</span>(<span class="var">$name</span>))  <span class="var">$errors</span>[] = <span class="str">"Name required"</span>;
+    <span class="kw">if</span> (!<span class="fn">filter_var</span>(<span class="var">$email</span>, FILTER_VALIDATE_EMAIL))
+        <span class="var">$errors</span>[] = <span class="str">"Invalid email"</span>;
+    <span class="kw">if</span> (<span class="var">$age</span> === <span class="kw">false</span>) <span class="var">$errors</span>[] = <span class="str">"Invalid age"</span>;
+
+    <span class="kw">if</span> (<span class="fn">empty</span>(<span class="var">$errors</span>)) {
+        <span class="cmt">// Process &amp; redirect</span>
+        <span class="fn">header</span>(<span class="str">"Location: success.php"</span>);
+        <span class="kw">exit</span>;
+    }
+}
+<span class="tag">?&gt;</span></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block-header"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-label">session-cookie.php</span></div>
+          <pre><span class="tag">&lt;?php</span>
+<span class="cmt">// SESSIONS — server-side, per user</span>
+<span class="fn">session_start</span>(); <span class="cmt">// must be FIRST line</span>
+
+<span class="var">$_SESSION</span>[<span class="str">"user_id"</span>]   = <span class="num">42</span>;
+<span class="var">$_SESSION</span>[<span class="str">"username"</span>]  = <span class="str">"Alice"</span>;
+<span class="var">$_SESSION</span>[<span class="str">"logged_in"</span>] = <span class="kw">true</span>;
+
+<span class="cmt">// Read session</span>
+<span class="kw">if</span> (<span class="var">$_SESSION</span>[<span class="str">"logged_in"</span>] ?? <span class="kw">false</span>) { <span class="cmt">/* ... */</span> }
+
+<span class="cmt">// Destroy session (logout)</span>
+<span class="fn">session_unset</span>();
+<span class="fn">session_destroy</span>();
+
+<span class="cmt">// COOKIES — client-side, persistent</span>
+<span class="cmt">// setcookie(name, value, expiry, path)</span>
+<span class="fn">setcookie</span>(<span class="str">"theme"</span>, <span class="str">"dark"</span>, <span class="fn">time</span>() + <span class="num">86400</span> * <span class="num">30</span>, <span class="str">"/"</span>);
+
+<span class="cmt">// Read cookie</span>
+<span class="var">$theme</span> = <span class="var">$_COOKIE</span>[<span class="str">"theme"</span>] ?? <span class="str">"light"</span>;
+
+<span class="cmt">// Delete cookie (set past expiry)</span>
+<span class="fn">setcookie</span>(<span class="str">"theme"</span>, <span class="str">""</span>, <span class="fn">time</span>() - <span class="num">3600</span>);
+
+<span class="cmt">// Redirect</span>
+<span class="fn">header</span>(<span class="str">"Location: /login.php"</span>);
+<span class="kw">exit</span>; <span class="cmt">// always exit after redirect</span>
+<span class="tag">?&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Filter Functions Reference</div>
+      <div class="card" style="overflow-x:auto">
+        <h4>filter_var / filter_input constants</h4>
+        <table class="ref-table" style="margin-top:8px">
+          <thead><tr><th>Filter</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>FILTER_VALIDATE_EMAIL</td><td>Validates email format</td></tr>
+            <tr><td>FILTER_VALIDATE_URL</td><td>Validates URL format</td></tr>
+            <tr><td>FILTER_VALIDATE_INT</td><td>Validates integer, returns int or false</td></tr>
+            <tr><td>FILTER_VALIDATE_FLOAT</td><td>Validates float number</td></tr>
+            <tr><td>FILTER_VALIDATE_BOOLEAN</td><td>Validates true/false/yes/no/1/0</td></tr>
+            <tr><td>FILTER_SANITIZE_STRING</td><td>Strips HTML tags</td></tr>
+            <tr><td>FILTER_SANITIZE_EMAIL</td><td>Removes illegal email chars</td></tr>
+            <tr><td>FILTER_SANITIZE_NUMBER_INT</td><td>Removes non-numeric chars</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ MYSQLI ═══════════ -->
+  <div class="chapter ch-sql" id="mysql">
+    <div class="chapter-header">
+      <span class="chapter-num">05</span>
+      <h2 class="chapter-title">MySQLi — Connection &amp; Queries</h2>
+    </div>
+
+    <!-- Connect -->
+    <div class="section">
+      <div class="section-label">Connecting to Database</div>
+      <div class="grid-2">
+        <div class="code-block">
+          <div class="code-block-header"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-label">db.php — OOP style (recommended)</span></div>
+          <pre><span class="tag">&lt;?php</span>
+<span class="var">$host</span> = <span class="str">"localhost"</span>;
+<span class="var">$user</span> = <span class="str">"root"</span>;
+<span class="var">$pass</span> = <span class="str">"yourpassword"</span>;
+<span class="var">$db</span>   = <span class="str">"mydb"</span>;
+
+<span class="var">$conn</span> = <span class="kw">new</span> <span class="fn">mysqli</span>(<span class="var">$host</span>, <span class="var">$user</span>, <span class="var">$pass</span>, <span class="var">$db</span>);
+
+<span class="cmt">// Check connection</span>
+<span class="kw">if</span> (<span class="var">$conn</span>->connect_error) {
+    <span class="kw">die</span>(<span class="str">"Connection failed: "</span> . <span class="var">$conn</span>->connect_error);
+}
+
+<span class="cmt">// Set charset — always do this!</span>
+<span class="var">$conn</span>-><span class="fn">set_charset</span>(<span class="str">"utf8mb4"</span>);
+
+<span class="cmt">// Close when done</span>
+<span class="var">$conn</span>-><span class="fn">close</span>();
+<span class="tag">?&gt;</span></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block-header"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-label">db.php — Procedural style</span></div>
+          <pre><span class="tag">&lt;?php</span>
+<span class="var">$conn</span> = <span class="fn">mysqli_connect</span>(
+    <span class="str">"localhost"</span>,
+    <span class="str">"root"</span>,
+    <span class="str">"password"</span>,
+    <span class="str">"mydb"</span>
+);
+
+<span class="kw">if</span> (!<span class="var">$conn</span>) {
+    <span class="kw">die</span>(<span class="str">"Failed: "</span> . <span class="fn">mysqli_connect_error</span>());
+}
+
+<span class="fn">mysqli_set_charset</span>(<span class="var">$conn</span>, <span class="str">"utf8mb4"</span>);
+
+<span class="cmt">// Close</span>
+<span class="fn">mysqli_close</span>(<span class="var">$conn</span>);
+<span class="tag">?&gt;</span></div>
+
+<div class="note-card" style="margin-top:12px">
+  <strong>Best practice:</strong> Put your connection in a separate <code>db.php</code> file and <code>require_once 'db.php'</code> in every page that needs it. Never hardcode credentials — use environment variables or a config file outside the web root.
+</div>
+        </pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Simple Query -->
+    <div class="section">
+      <div class="section-label">Running Queries</div>
+      <div class="code-block">
+        <div class="code-block-header"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-label">query.php</span></div>
+        <pre><span class="tag">&lt;?php</span>
+<span class="cmt">// SELECT — fetch all rows</span>
+<span class="var">$result</span> = <span class="var">$conn</span>-><span class="fn">query</span>(<span class="str">"SELECT * FROM users"</span>);
+
+<span class="kw">if</span> (<span class="var">$result</span>->num_rows > <span class="num">0</span>) {
+    <span class="kw">while</span> (<span class="var">$row</span> = <span class="var">$result</span>-><span class="fn">fetch_assoc</span>()) {
+        <span class="kw">echo</span> <span class="var">$row</span>[<span class="str">"name"</span>] . <span class="str">" — "</span> . <span class="var">$row</span>[<span class="str">"email"</span>];
+    }
+}
+
+<span class="cmt">// Fetch all rows into array at once</span>
+<span class="var">$rows</span> = <span class="var">$result</span>-><span class="fn">fetch_all</span>(MYSQLI_ASSOC);
+
+<span class="cmt">// Fetch a single row</span>
+<span class="var">$result</span> = <span class="var">$conn</span>-><span class="fn">query</span>(<span class="str">"SELECT * FROM users WHERE id=1"</span>);
+<span class="var">$user</span> = <span class="var">$result</span>-><span class="fn">fetch_assoc</span>();
+
+<span class="cmt">// INSERT</span>
+<span class="var">$conn</span>-><span class="fn">query</span>(<span class="str">"INSERT INTO users (name, email) VALUES ('Alice', 'a@x.com')"</span>);
+<span class="var">$newId</span> = <span class="var">$conn</span>->insert_id;  <span class="cmt">// get last inserted ID</span>
+
+<span class="cmt">// UPDATE</span>
+<span class="var">$conn</span>-><span class="fn">query</span>(<span class="str">"UPDATE users SET name='Bob' WHERE id=1"</span>);
+<span class="var">$conn</span>->affected_rows;  <span class="cmt">// rows changed</span>
+
+<span class="cmt">// DELETE</span>
+<span class="var">$conn</span>-><span class="fn">query</span>(<span class="str">"DELETE FROM users WHERE id=1"</span>);
+
+<span class="cmt">// ⚠️ NEVER put user input directly in a query!</span>
+<span class="cmt">// Use Prepared Statements instead (see below)</span>
+<span class="tag">?&gt;</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ CRUD ═══════════ -->
+  <div class="chapter ch-sql" id="crud">
+    <div class="chapter-header">
+      <span class="chapter-num">06</span>
+      <h2 class="chapter-title">Prepared Statements &amp; CRUD</h2>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Prepared Statements (ALWAYS use with user input)</div>
+      <div class="code-block">
+        <div class="code-block-header"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-label">prepared.php</span></div>
+        <pre><span class="tag">&lt;?php</span>
+<span class="cmt">// ──── INSERT ────</span>
+<span class="var">$stmt</span> = <span class="var">$conn</span>-><span class="fn">prepare</span>(
+    <span class="str">"INSERT INTO users (name, email, age) VALUES (?, ?, ?)"</span>
+);
+<span class="cmt">// bind_param: s=string, i=integer, d=double, b=blob</span>
+<span class="var">$stmt</span>-><span class="fn">bind_param</span>(<span class="str">"ssi"</span>, <span class="var">$name</span>, <span class="var">$email</span>, <span class="var">$age</span>);
+
+<span class="var">$name</span> = <span class="str">"Alice"</span>; <span class="var">$email</span> = <span class="str">"alice@example.com"</span>; <span class="var">$age</span> = <span class="num">30</span>;
+<span class="var">$stmt</span>-><span class="fn">execute</span>();
+<span class="kw">echo</span> <span class="str">"New ID: "</span> . <span class="var">$stmt</span>->insert_id;
+
+
+<span class="cmt">// ──── SELECT (with WHERE param) ────</span>
+<span class="var">$stmt</span> = <span class="var">$conn</span>-><span class="fn">prepare</span>(<span class="str">"SELECT * FROM users WHERE id = ?"</span>);
+<span class="var">$stmt</span>-><span class="fn">bind_param</span>(<span class="str">"i"</span>, <span class="var">$id</span>);
+<span class="var">$id</span> = <span class="num">5</span>;
+<span class="var">$stmt</span>-><span class="fn">execute</span>();
+<span class="var">$result</span> = <span class="var">$stmt</span>-><span class="fn">get_result</span>();   <span class="cmt">// get mysqli_result</span>
+<span class="var">$user</span>   = <span class="var">$result</span>-><span class="fn">fetch_assoc</span>();
+
+
+<span class="cmt">// ──── SELECT all matching ────</span>
+<span class="var">$stmt</span> = <span class="var">$conn</span>-><span class="fn">prepare</span>(<span class="str">"SELECT * FROM users WHERE role = ?"</span>);
+<span class="var">$stmt</span>-><span class="fn">bind_param</span>(<span class="str">"s"</span>, <span class="var">$role</span>);
+<span class="var">$role</span> = <span class="str">"admin"</span>;
+<span class="var">$stmt</span>-><span class="fn">execute</span>();
+<span class="var">$rows</span> = <span class="var">$stmt</span>-><span class="fn">get_result</span>()-><span class="fn">fetch_all</span>(MYSQLI_ASSOC);
+
+
+<span class="cmt">// ──── UPDATE ────</span>
+<span class="var">$stmt</span> = <span class="var">$conn</span>-><span class="fn">prepare</span>(<span class="str">"UPDATE users SET name=?, email=? WHERE id=?"</span>);
+<span class="var">$stmt</span>-><span class="fn">bind_param</span>(<span class="str">"ssi"</span>, <span class="var">$name</span>, <span class="var">$email</span>, <span class="var">$id</span>);
+<span class="var">$name</span> = <span class="str">"Bob"</span>; <span class="var">$email</span> = <span class="str">"bob@x.com"</span>; <span class="var">$id</span> = <span class="num">5</span>;
+<span class="var">$stmt</span>-><span class="fn">execute</span>();
+<span class="kw">echo</span> <span class="var">$stmt</span>->affected_rows . <span class="str">" row(s) updated"</span>;
+
+
+<span class="cmt">// ──── DELETE ────</span>
+<span class="var">$stmt</span> = <span class="var">$conn</span>-><span class="fn">prepare</span>(<span class="str">"DELETE FROM users WHERE id = ?"</span>);
+<span class="var">$stmt</span>-><span class="fn">bind_param</span>(<span class="str">"i"</span>, <span class="var">$id</span>);
+<span class="var">$id</span> = <span class="num">5</span>;
+<span class="var">$stmt</span>-><span class="fn">execute</span>();
+
+<span class="cmt">// Always close when done</span>
+<span class="var">$stmt</span>-><span class="fn">close</span>();
+<span class="var">$conn</span>-><span class="fn">close</span>();
+<span class="tag">?&gt;</span></pre>
+      </div>
+    </div>
+
+    <!-- SQL Quick Reference -->
+    <div class="section">
+      <div class="section-label">SQL Quick Reference</div>
+      <div class="grid-2">
+        <div class="code-block">
+          <div class="code-block-header"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-label">sql-select.sql</span></div>
+          <pre><span class="sql-kw">SELECT</span> * <span class="sql-kw">FROM</span> users;
+<span class="sql-kw">SELECT</span> name, email <span class="sql-kw">FROM</span> users;
+
+<span class="cmt">-- Filtering</span>
+<span class="sql-kw">WHERE</span> age > <span class="sql-num">18</span>
+<span class="sql-kw">WHERE</span> name <span class="sql-kw">LIKE</span> <span class="sql-str">'%ali%'</span>
+<span class="sql-kw">WHERE</span> role <span class="sql-kw">IN</span> (<span class="sql-str">'admin'</span>, <span class="sql-str">'mod'</span>)
+<span class="sql-kw">WHERE</span> age <span class="sql-kw">BETWEEN</span> <span class="sql-num">18</span> <span class="sql-kw">AND</span> <span class="sql-num">65</span>
+<span class="sql-kw">WHERE</span> deleted_at <span class="sql-kw">IS NULL</span>
+
+<span class="cmt">-- Sorting &amp; Limiting</span>
+<span class="sql-kw">ORDER BY</span> created_at <span class="sql-kw">DESC</span>
+<span class="sql-kw">LIMIT</span> <span class="sql-num">10</span>
+<span class="sql-kw">LIMIT</span> <span class="sql-num">10</span> <span class="sql-kw">OFFSET</span> <span class="sql-num">20</span>  <span class="cmt">-- page 3</span>
+
+<span class="cmt">-- Aggregates</span>
+<span class="sql-fn">COUNT</span>(*) <span class="sql-fn">SUM</span>(price) <span class="sql-fn">AVG</span>(age) <span class="sql-fn">MAX</span>(id) <span class="sql-fn">MIN</span>(id)
+<span class="sql-kw">GROUP BY</span> role
+<span class="sql-kw">HAVING</span> <span class="sql-fn">COUNT</span>(*) > <span class="sql-num">5</span>
+
+<span class="cmt">-- Join</span>
+<span class="sql-kw">SELECT</span> u.name, o.total
+<span class="sql-kw">FROM</span> users u
+<span class="sql-kw">INNER JOIN</span> orders o <span class="sql-kw">ON</span> u.id = o.user_id;
+
+<span class="cmt">-- LEFT JOIN includes nulls from right table</span></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block-header"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-label">sql-schema.sql</span></div>
+          <pre><span class="cmt">-- Create table</span>
+<span class="sql-kw">CREATE TABLE</span> users (
+    id         <span class="sql-kw">INT</span> <span class="sql-kw">AUTO_INCREMENT PRIMARY KEY</span>,
+    name       <span class="sql-kw">VARCHAR</span>(<span class="sql-num">100</span>) <span class="sql-kw">NOT NULL</span>,
+    email      <span class="sql-kw">VARCHAR</span>(<span class="sql-num">150</span>) <span class="sql-kw">UNIQUE NOT NULL</span>,
+    password   <span class="sql-kw">VARCHAR</span>(<span class="sql-num">255</span>) <span class="sql-kw">NOT NULL</span>,
+    role       <span class="sql-kw">ENUM</span>(<span class="sql-str">'user'</span>, <span class="sql-str">'admin'</span>) <span class="sql-kw">DEFAULT</span> <span class="sql-str">'user'</span>,
+    created_at <span class="sql-kw">TIMESTAMP DEFAULT CURRENT_TIMESTAMP</span>,
+    updated_at <span class="sql-kw">TIMESTAMP DEFAULT CURRENT_TIMESTAMP</span>
+               <span class="sql-kw">ON UPDATE CURRENT_TIMESTAMP</span>
+);
+
+<span class="cmt">-- Column types</span>
+<span class="sql-kw">INT</span>          <span class="cmt">-- whole number</span>
+<span class="sql-kw">VARCHAR(n)</span>   <span class="cmt">-- variable string up to n</span>
+<span class="sql-kw">TEXT</span>         <span class="cmt">-- long text</span>
+<span class="sql-kw">DECIMAL(8,2)</span> <span class="cmt">-- money (8 digits, 2 decimal)</span>
+<span class="sql-kw">BOOLEAN</span>      <span class="cmt">-- true/false (stored as 0/1)</span>
+<span class="sql-kw">DATE</span>         <span class="cmt">-- YYYY-MM-DD</span>
+<span class="sql-kw">DATETIME</span>     <span class="cmt">-- YYYY-MM-DD HH:MM:SS</span>
+<span class="sql-kw">TIMESTAMP</span>    <span class="cmt">-- like DATETIME, timezone-aware</span>
+<span class="sql-kw">JSON</span>         <span class="cmt">-- MySQL 5.7+</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Transactions -->
+    <div class="section">
+      <div class="section-label">Transactions</div>
+      <div class="code-block">
+        <div class="code-block-header"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-label">transaction.php</span></div>
+        <pre><span class="tag">&lt;?php</span>
+<span class="cmt">// Transactions — all succeed or all roll back</span>
+<span class="var">$conn</span>-><span class="fn">begin_transaction</span>();
+
+<span class="kw">try</span> {
+    <span class="var">$conn</span>-><span class="fn">query</span>(<span class="str">"UPDATE accounts SET balance = balance - 100 WHERE id = 1"</span>);
+    <span class="var">$conn</span>-><span class="fn">query</span>(<span class="str">"UPDATE accounts SET balance = balance + 100 WHERE id = 2"</span>);
+
+    <span class="var">$conn</span>-><span class="fn">commit</span>();   <span class="cmt">// save both changes</span>
+    <span class="kw">echo</span> <span class="str">"Transfer complete"</span>;
+} <span class="kw">catch</span> (Exception <span class="var">$e</span>) {
+    <span class="var">$conn</span>-><span class="fn">rollback</span>(); <span class="cmt">// undo everything</span>
+    <span class="kw">echo</span> <span class="str">"Error: "</span> . <span class="var">$e</span>-><span class="fn">getMessage</span>();
+}
+<span class="tag">?&gt;</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SECURITY ═══════════ -->
+  <div class="chapter ch-php" id="security">
+    <div class="chapter-header">
+      <span class="chapter-num">07</span>
+      <h2 class="chapter-title">Security Best Practices</h2>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Password Hashing &amp; Authentication</div>
+      <div class="grid-2">
+        <div class="code-block">
+          <div class="code-block-header"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-label">password.php</span></div>
+          <pre><span class="tag">&lt;?php</span>
+<span class="cmt">// HASH on registration — never store plain text!</span>
+<span class="var">$plain</span> = <span class="var">$_POST</span>[<span class="str">"password"</span>];
+<span class="var">$hash</span>  = <span class="fn">password_hash</span>(<span class="var">$plain</span>, PASSWORD_BCRYPT);
+<span class="cmt">// Store $hash in database</span>
+
+<span class="cmt">// VERIFY on login</span>
+<span class="var">$inputPw</span> = <span class="var">$_POST</span>[<span class="str">"password"</span>];
+<span class="var">$dbHash</span>  = <span class="cmt">/* from database */</span>;
+
+<span class="kw">if</span> (<span class="fn">password_verify</span>(<span class="var">$inputPw</span>, <span class="var">$dbHash</span>)) {
+    <span class="fn">session_start</span>();
+    <span class="var">$_SESSION</span>[<span class="str">"user_id"</span>] = <span class="var">$user</span>[<span class="str">"id"</span>];
+    <span class="fn">header</span>(<span class="str">"Location: dashboard.php"</span>);
+    <span class="kw">exit</span>;
+} <span class="kw">else</span> {
+    <span class="var">$error</span> = <span class="str">"Invalid credentials"</span>;
+}
+
+<span class="cmt">// Protect pages — auth check at top of file</span>
+<span class="fn">session_start</span>();
+<span class="kw">if</span> (!isset(<span class="var">$_SESSION</span>[<span class="str">"user_id"</span>])) {
+    <span class="fn">header</span>(<span class="str">"Location: login.php"</span>);
+    <span class="kw">exit</span>;
+}
+<span class="tag">?&gt;</span></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block-header"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-label">security.php</span></div>
+          <pre><span class="tag">&lt;?php</span>
+<span class="cmt">// ── XSS Prevention ──</span>
+<span class="cmt">// ALWAYS escape before printing user data</span>
+<span class="kw">echo</span> <span class="fn">htmlspecialchars</span>(<span class="var">$data</span>, ENT_QUOTES, <span class="str">'UTF-8'</span>);
+
+<span class="cmt">// ── CSRF Protection ──</span>
+<span class="fn">session_start</span>();
+<span class="kw">if</span> (!isset(<span class="var">$_SESSION</span>[<span class="str">"csrf_token"</span>])) {
+    <span class="var">$_SESSION</span>[<span class="str">"csrf_token"</span>] = <span class="fn">bin2hex</span>(<span class="fn">random_bytes</span>(<span class="num">32</span>));
+}
+<span class="cmt">// In form: &lt;input type="hidden" name="csrf" value="&lt;?=$_SESSION['csrf_token']?&gt;"&gt;</span>
+<span class="cmt">// On POST:</span>
+<span class="kw">if</span> (<span class="var">$_POST</span>[<span class="str">"csrf"</span>] !== <span class="var">$_SESSION</span>[<span class="str">"csrf_token"</span>]) {
+    <span class="kw">die</span>(<span class="str">"CSRF check failed"</span>);
+}
+
+<span class="cmt">// ── File Upload Security ──</span>
+<span class="var">$allowed</span> = [<span class="str">"image/jpeg"</span>, <span class="str">"image/png"</span>, <span class="str">"image/webp"</span>];
+<span class="var">$maxSize</span> = <span class="num">2</span> * <span class="num">1024</span> * <span class="num">1024</span>; <span class="cmt">// 2MB</span>
+
+<span class="kw">if</span> (<span class="var">$_FILES</span>[<span class="str">"photo"</span>][<span class="str">"error"</span>] === UPLOAD_ERR_OK) {
+    <span class="var">$mime</span> = <span class="fn">mime_content_type</span>(<span class="var">$_FILES</span>[<span class="str">"photo"</span>][<span class="str">"tmp_name"</span>]);
+    <span class="kw">if</span> (<span class="fn">in_array</span>(<span class="var">$mime</span>, <span class="var">$allowed</span>) &&
+        <span class="var">$_FILES</span>[<span class="str">"photo"</span>][<span class="str">"size"</span>] <= <span class="var">$maxSize</span>) {
+        <span class="fn">move_uploaded_file</span>(<span class="var">$_FILES</span>[<span class="str">"photo"</span>][<span class="str">"tmp_name"</span>],
+            <span class="str">"uploads/"</span> . <span class="fn">uniqid</span>() . <span class="str">".jpg"</span>);
+    }
+}
+<span class="tag">?&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checklist -->
+    <div class="section">
+      <div class="section-label">Security Checklist</div>
+      <div class="grid-3">
+        <div class="warn-card">
+          <strong>SQL Injection</strong><br>
+          Never concatenate user input into SQL strings. Always use prepared statements with <code>bind_param()</code>. Even numeric IDs must be bound.
+        </div>
+        <div class="warn-card">
+          <strong>XSS</strong><br>
+          Always call <code>htmlspecialchars()</code> before echoing any user data into HTML. Never use <code>$_GET['x']</code> directly in output.
+        </div>
+        <div class="warn-card">
+          <strong>Passwords</strong><br>
+          Never store plain-text or MD5/SHA1 passwords. Use <code>password_hash()</code> (bcrypt) to store and <code>password_verify()</code> to check.
+        </div>
+        <div class="note-card">
+          <strong>Sessions</strong><br>
+          Call <code>session_start()</code> at the top. Regenerate session ID after login with <code>session_regenerate_id(true)</code> to prevent fixation.
+        </div>
+        <div class="note-card">
+          <strong>HTTPS</strong><br>
+          Always serve over HTTPS in production. Set the <code>Secure</code> &amp; <code>HttpOnly</code> flags on cookies. Never transmit tokens over HTTP.
+        </div>
+        <div class="tip-card">
+          <strong>Error Reporting</strong><br>
+          In production set <code>display_errors = Off</code> and <code>log_errors = On</code> in php.ini. Never show stack traces to users.
+        </div>
+      </div>
+    </div>
+
+    <!-- Complete Example -->
+    <div class="section">
+      <div class="section-label">Complete Register / Login Example</div>
+      <div class="code-block">
+        <div class="code-block-header"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="code-label">register.php — full flow</span></div>
+        <pre><span class="tag">&lt;?php</span>
+<span class="fn">session_start</span>();
+<span class="kw">require_once</span> <span class="str">"db.php"</span>;  <span class="cmt">// $conn is available</span>
+
+<span class="var">$errors</span> = [];
+
+<span class="kw">if</span> (<span class="var">$_SERVER</span>[<span class="str">"REQUEST_METHOD"</span>] === <span class="str">"POST"</span>) {
+
+    <span class="cmt">// 1. Sanitize inputs</span>
+    <span class="var">$name</span>  = <span class="fn">trim</span>(<span class="var">$_POST</span>[<span class="str">"name"</span>]  ?? <span class="str">""</span>);
+    <span class="var">$email</span> = <span class="fn">trim</span>(<span class="var">$_POST</span>[<span class="str">"email"</span>] ?? <span class="str">""</span>);
+    <span class="var">$pw</span>    = <span class="var">$_POST</span>[<span class="str">"password"</span>]    ?? <span class="str">""</span>;
+
+    <span class="cmt">// 2. Validate</span>
+    <span class="kw">if</span> (<span class="fn">strlen</span>(<span class="var">$name</span>) < <span class="num">2</span>)
+        <span class="var">$errors</span>[] = <span class="str">"Name too short"</span>;
+    <span class="kw">if</span> (!<span class="fn">filter_var</span>(<span class="var">$email</span>, FILTER_VALIDATE_EMAIL))
+        <span class="var">$errors</span>[] = <span class="str">"Invalid email"</span>;
+    <span class="kw">if</span> (<span class="fn">strlen</span>(<span class="var">$pw</span>) < <span class="num">8</span>)
+        <span class="var">$errors</span>[] = <span class="str">"Password min 8 chars"</span>;
+
+    <span class="kw">if</span> (<span class="fn">empty</span>(<span class="var">$errors</span>)) {
+        <span class="cmt">// 3. Check email not already registered</span>
+        <span class="var">$stmt</span> = <span class="var">$conn</span>-><span class="fn">prepare</span>(<span class="str">"SELECT id FROM users WHERE email = ?"</span>);
+        <span class="var">$stmt</span>-><span class="fn">bind_param</span>(<span class="str">"s"</span>, <span class="var">$email</span>);
+        <span class="var">$stmt</span>-><span class="fn">execute</span>();
+        <span class="kw">if</span> (<span class="var">$stmt</span>-><span class="fn">get_result</span>()->num_rows > <span class="num">0</span>) {
+            <span class="var">$errors</span>[] = <span class="str">"Email already taken"</span>;
+        } <span class="kw">else</span> {
+            <span class="cmt">// 4. Hash password &amp; insert</span>
+            <span class="var">$hash</span> = <span class="fn">password_hash</span>(<span class="var">$pw</span>, PASSWORD_BCRYPT);
+            <span class="var">$stmt</span> = <span class="var">$conn</span>-><span class="fn">prepare</span>(
+                <span class="str">"INSERT INTO users (name, email, password) VALUES (?, ?, ?)"</span>);
+            <span class="var">$stmt</span>-><span class="fn">bind_param</span>(<span class="str">"sss"</span>, <span class="var">$name</span>, <span class="var">$email</span>, <span class="var">$hash</span>);
+            <span class="var">$stmt</span>-><span class="fn">execute</span>();
+
+            <span class="cmt">// 5. Log in &amp; redirect</span>
+            <span class="var">$_SESSION</span>[<span class="str">"user_id"</span>] = <span class="var">$stmt</span>->insert_id;
+            <span class="fn">session_regenerate_id</span>(<span class="kw">true</span>);
+            <span class="fn">header</span>(<span class="str">"Location: dashboard.php"</span>);
+            <span class="kw">exit</span>;
+        }
+    }
+}
+<span class="tag">?&gt;</span>
+
+<span class="tag">&lt;!-- HTML form --&gt;</span>
+<span class="kw">&lt;?php foreach ($errors as $e): ?&gt;</span>
+  <span class="tag">&lt;p</span> <span class="atr">style</span>=<span class="val">"color:red"</span><span class="tag">&gt;</span><span class="kw">&lt;?= htmlspecialchars($e) ?&gt;</span><span class="tag">&lt;/p&gt;</span>
+<span class="kw">&lt;?php endforeach; ?&gt;</span>
+
+<span class="tag">&lt;form</span> <span class="atr">method</span>=<span class="val">"post"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="atr">type</span>=<span class="val">"text"</span>     <span class="atr">name</span>=<span class="val">"name"</span>     <span class="atr">placeholder</span>=<span class="val">"Name"</span>     <span class="atr">required</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;input</span> <span class="atr">type</span>=<span class="val">"email"</span>    <span class="atr">name</span>=<span class="val">"email"</span>    <span class="atr">placeholder</span>=<span class="val">"Email"</span>    <span class="atr">required</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;input</span> <span class="atr">type</span>=<span class="val">"password"</span> <span class="atr">name</span>=<span class="val">"password"</span> <span class="atr">placeholder</span>=<span class="val">"Password"</span> <span class="atr">required</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;button</span> <span class="atr">type</span>=<span class="val">"submit"</span><span class="tag">&gt;</span>Register<span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;/form&gt;</span></pre>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  PHP &amp; MySQLi — Complete Reference &nbsp;·&nbsp; Prepared Statements · OOP · Sessions · Security
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Web Dev Notes — HTML · CSS · JavaScript</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0d0e12;
+      --surface: #14161c;
+      --surface2: #1c1f28;
+      --border: #2a2d38;
+      --border2: #363a4a;
+      --text: #e8eaf0;
+      --muted: #7a7f96;
+      --dim: #4a4f66;
+      --accent-html: #ff6b4a;
+      --accent-css: #4a9eff;
+      --accent-js: #ffc04a;
+      --accent-html-bg: #1f1410;
+      --accent-css-bg: #0d1520;
+      --accent-js-bg: #1f1a0d;
+      --green: #4aff9e;
+      --green-bg: #0d1f16;
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'Syne', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(13,14,18,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 56px;
+    }
+    .logo { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+    .logo span:nth-child(1) { color: var(--accent-html); }
+    .logo span:nth-child(2) { color: var(--muted); }
+    .logo span:nth-child(3) { color: var(--accent-css); }
+    .logo span:nth-child(4) { color: var(--muted); }
+    .logo span:nth-child(5) { color: var(--accent-js); }
+    nav { display: flex; gap: 6px; }
+    nav a {
+      color: var(--muted); text-decoration: none; font-size: 13px;
+      padding: 5px 12px; border-radius: 6px;
+      transition: background .15s, color .15s;
+    }
+    nav a:hover { background: var(--surface2); color: var(--text); }
+    nav a.html { color: var(--accent-html); }
+    nav a.css  { color: var(--accent-css); }
+    nav a.js   { color: var(--accent-js); }
+
+    /* ─── HERO ─── */
+    .hero {
+      padding: 5rem 2rem 4rem;
+      max-width: 900px; margin: 0 auto;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-label {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -0.04em; margin-bottom: 1.2rem;
+    }
+    .hero h1 em { font-style: normal; }
+    .hero h1 .h { color: var(--accent-html); }
+    .hero h1 .c { color: var(--accent-css); }
+    .hero h1 .j { color: var(--accent-js); }
+    .hero p { color: var(--muted); max-width: 520px; font-size: 15px; line-height: 1.7; }
+    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1.5rem; }
+    .pill {
+      font-family: var(--mono); font-size: 11px;
+      padding: 4px 12px; border-radius: 20px; border: 1px solid;
+    }
+    .pill-html { color: var(--accent-html); border-color: var(--accent-html); background: var(--accent-html-bg); }
+    .pill-css  { color: var(--accent-css);  border-color: var(--accent-css);  background: var(--accent-css-bg); }
+    .pill-js   { color: var(--accent-js);   border-color: var(--accent-js);   background: var(--accent-js-bg); }
+
+    /* ─── MAIN LAYOUT ─── */
+    .content { max-width: 900px; margin: 0 auto; padding: 0 2rem 6rem; }
+
+    /* ─── CHAPTER ─── */
+    .chapter { padding-top: 4rem; }
+    .chapter-header {
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 2.5rem; padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .chapter-num {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--dim);
+    }
+    .chapter-title {
+      font-size: 1.8rem; font-weight: 800;
+      letter-spacing: -0.03em; line-height: 1;
+    }
+    .ch-html .chapter-title { color: var(--accent-html); }
+    .ch-css  .chapter-title { color: var(--accent-css); }
+    .ch-js   .chapter-title { color: var(--accent-js); }
+
+    /* ─── SECTION ─── */
+    .section { margin-bottom: 2.5rem; }
+    .section-label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--dim);
+      margin-bottom: 1rem;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 680px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+    @media (max-width: 800px) {
+      .grid-4 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ─── CARDS ─── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.2rem;
+    }
+    .card h4 {
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 10px;
+    }
+    .card ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .card ul li {
+      font-size: 13px; color: var(--text); line-height: 1.5;
+      display: flex; gap: 8px; align-items: flex-start;
+      font-family: var(--sans);
+    }
+    .card ul li::before {
+      content: '›'; color: var(--dim);
+      flex-shrink: 0; margin-top: 1px; font-size: 14px;
+    }
+
+    /* ─── CODE BLOCKS ─── */
+    .code-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .code-block-header {
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px;
+      background: var(--surface2);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .d1 { background: #ff5f56; } .d2 { background: #ffbd2e; } .d3 { background: #27c93f; }
+    .code-label { font-family: var(--mono); font-size: 10px; color: var(--dim); margin-left: 4px; }
+    pre {
+      padding: 1.1rem 1.2rem;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.8;
+      overflow-x: auto;
+      color: #a8afc8;
+    }
+    .kw  { color: #c792ea; }
+    .str { color: #c3e88d; }
+    .num { color: #f78c6c; }
+    .cmt { color: var(--dim); font-style: italic; }
+    .prop{ color: #82aaff; }
+    .fn  { color: #80cbc4; }
+    .tag { color: var(--accent-html); }
+    .atr { color: #ffcb6b; }
+    .val { color: #c3e88d; }
+
+    /* ─── SPECIAL CARDS ─── */
+    .note-card {
+      background: var(--green-bg);
+      border: 1px solid #1a3d28;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      font-size: 13px;
+      color: #7ad4a0;
+      line-height: 1.6;
+    }
+    .note-card strong { color: var(--green); font-weight: 600; }
+    .warn-card {
+      background: #1f1a0d;
+      border: 1px solid #3d3010;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      font-size: 13px;
+      color: #c4953a;
+      line-height: 1.6;
+    }
+    .warn-card strong { color: var(--accent-js); font-weight: 600; }
+
+    code {
+      font-family: var(--mono); font-size: 11.5px;
+      background: var(--surface2); padding: 1px 6px;
+      border-radius: 4px; color: #c3e88d;
+    }
+
+    /* ─── SPECIFICITY VISUAL ─── */
+    .spec-row {
+      display: flex; gap: 8px; align-items: center;
+      font-family: var(--mono); font-size: 12px;
+      padding: 6px 0; border-bottom: 1px solid var(--border);
+    }
+    .spec-row:last-child { border-bottom: none; }
+    .spec-badge {
+      min-width: 40px; text-align: center;
+      padding: 2px 8px; border-radius: 4px;
+      font-weight: 600; font-size: 11px;
+    }
+    .spec-code { color: var(--prop); flex: 1; }
+    .spec-desc { color: var(--muted); font-size: 11px; }
+
+    /* ─── BOX MODEL VISUAL ─── */
+    .box-model {
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.5rem; gap: 0;
+    }
+    .bm-layer {
+      border-radius: 8px; display: flex;
+      align-items: center; justify-content: center;
+      position: relative;
+    }
+    .bm-label {
+      position: absolute; font-size: 10px;
+      font-family: var(--mono); font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    .bm-margin  { background: #1a1e2e; border: 1px dashed #363a4a; padding: 20px; }
+    .bm-border  { background: #1f2235; border: 2px solid #4a9eff44; padding: 16px; }
+    .bm-padding { background: #1a2520; border: 1px dashed #4aff9e44; padding: 16px; }
+    .bm-content {
+      background: #202030; border: 1px solid var(--border2);
+      padding: 12px 20px; border-radius: 4px;
+      font-size: 12px; font-family: var(--mono);
+      color: var(--text); white-space: nowrap;
+    }
+    .ml { color: var(--muted); }
+    .bl { color: var(--accent-css); }
+    .pl { color: var(--green); }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      height: 1px; background: var(--border);
+      margin: 2rem 0;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-size: 12px;
+      color: var(--dim);
+      font-family: var(--mono);
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <span>HTML</span><span> · </span><span>CSS</span><span> · </span><span>JS</span>
+  </div>
+  <nav>
+    <a href="#html" class="html">HTML</a>
+    <a href="#css" class="css">CSS</a>
+    <a href="#js" class="js">JavaScript</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Complete Reference · Web Development</div>
+  <h1>Everything you need<br>to know about<br><span class="h">HTML</span>, <span class="c">CSS</span> &amp; <span class="j">JS</span></h1>
+  <p>A single-page reference covering structure, styling, and scripting — all the essential knowledge to build for the web.</p>
+  <div class="pill-row">
+    <span class="pill pill-html">Semantic HTML</span>
+    <span class="pill pill-html">Forms &amp; Accessibility</span>
+    <span class="pill pill-css">Flexbox &amp; Grid</span>
+    <span class="pill pill-css">Responsive Design</span>
+    <span class="pill pill-js">DOM Manipulation</span>
+    <span class="pill pill-js">Async / Await</span>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- ════════ HTML ════════ -->
+  <div class="chapter ch-html" id="html">
+    <div class="chapter-header">
+      <span class="chapter-num">01</span>
+      <h2 class="chapter-title">HTML</h2>
+    </div>
+
+    <!-- Boilerplate -->
+    <div class="section">
+      <div class="section-label">Document Boilerplate</div>
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+          <span class="code-label">index.html</span>
+        </div>
+        <pre><span class="kw">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="atr">lang</span>=<span class="val">"en"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="atr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="atr">name</span>=<span class="val">"viewport"</span> <span class="atr">content</span>=<span class="val">"width=device-width, initial-scale=1.0"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="atr">name</span>=<span class="val">"description"</span> <span class="atr">content</span>=<span class="val">"Page description for SEO"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;title&gt;</span>Page Title<span class="tag">&lt;/title&gt;</span>
+    <span class="tag">&lt;link</span> <span class="atr">rel</span>=<span class="val">"stylesheet"</span> <span class="atr">href</span>=<span class="val">"style.css"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;link</span> <span class="atr">rel</span>=<span class="val">"icon"</span> <span class="atr">href</span>=<span class="val">"favicon.ico"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;/head&gt;</span>
+  <span class="tag">&lt;body&gt;</span>
+    <span class="cmt">&lt;!-- Content goes here --&gt;</span>
+    <span class="tag">&lt;script</span> <span class="atr">src</span>=<span class="val">"app.js"</span> <span class="atr">defer</span><span class="tag">&gt;&lt;/script&gt;</span>  <span class="cmt">&lt;!-- defer: runs after DOM is ready --&gt;</span>
+  <span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></pre>
+      </div>
+    </div>
+
+    <!-- Semantic Elements -->
+    <div class="section">
+      <div class="section-label">Semantic Elements</div>
+      <div class="grid-4">
+        <div class="card">
+          <h4>Page Layout</h4>
+          <ul>
+            <li><code>&lt;header&gt;</code> top of page</li>
+            <li><code>&lt;nav&gt;</code> navigation</li>
+            <li><code>&lt;main&gt;</code> primary content</li>
+            <li><code>&lt;section&gt;</code> thematic group</li>
+            <li><code>&lt;article&gt;</code> standalone content</li>
+            <li><code>&lt;aside&gt;</code> sidebar</li>
+            <li><code>&lt;footer&gt;</code> bottom of page</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Text Content</h4>
+          <ul>
+            <li><code>&lt;h1&gt;–&lt;h6&gt;</code> headings</li>
+            <li><code>&lt;p&gt;</code> paragraph</li>
+            <li><code>&lt;strong&gt;</code> important</li>
+            <li><code>&lt;em&gt;</code> emphasis</li>
+            <li><code>&lt;blockquote&gt;</code> quote</li>
+            <li><code>&lt;code&gt;</code> inline code</li>
+            <li><code>&lt;pre&gt;</code> preformatted</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Media</h4>
+          <ul>
+            <li><code>&lt;img src alt&gt;</code> image</li>
+            <li><code>&lt;video controls&gt;</code></li>
+            <li><code>&lt;audio controls&gt;</code></li>
+            <li><code>&lt;figure&gt;</code> media + caption</li>
+            <li><code>&lt;figcaption&gt;</code></li>
+            <li><code>&lt;svg&gt;</code> vector graphics</li>
+            <li><code>&lt;canvas&gt;</code> drawn graphics</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Links &amp; Lists</h4>
+          <ul>
+            <li><code>&lt;a href&gt;</code> hyperlink</li>
+            <li><code>target="_blank"</code> new tab</li>
+            <li><code>&lt;ul&gt;</code> unordered list</li>
+            <li><code>&lt;ol&gt;</code> ordered list</li>
+            <li><code>&lt;li&gt;</code> list item</li>
+            <li><code>&lt;dl&gt;</code> definition list</li>
+            <li><code>&lt;dt&gt; &lt;dd&gt;</code> term/detail</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Forms -->
+    <div class="section">
+      <div class="section-label">Forms</div>
+      <div class="grid-2">
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+            <span class="code-label">form example</span>
+          </div>
+          <pre><span class="tag">&lt;form</span> <span class="atr">action</span>=<span class="val">"/submit"</span> <span class="atr">method</span>=<span class="val">"post"</span><span class="tag">&gt;</span>
+
+  <span class="tag">&lt;label</span> <span class="atr">for</span>=<span class="val">"email"</span><span class="tag">&gt;</span>Email<span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;input</span> <span class="atr">type</span>=<span class="val">"email"</span> <span class="atr">id</span>=<span class="val">"email"</span>
+         <span class="atr">name</span>=<span class="val">"email"</span> <span class="atr">required</span><span class="tag">/&gt;</span>
+
+  <span class="tag">&lt;textarea</span> <span class="atr">name</span>=<span class="val">"msg"</span>
+             <span class="atr">rows</span>=<span class="val">"4"</span><span class="tag">&gt;&lt;/textarea&gt;</span>
+
+  <span class="tag">&lt;select</span> <span class="atr">name</span>=<span class="val">"role"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;option</span> <span class="atr">value</span>=<span class="val">"dev"</span><span class="tag">&gt;</span>Developer<span class="tag">&lt;/option&gt;</span>
+  <span class="tag">&lt;/select&gt;</span>
+
+  <span class="tag">&lt;button</span> <span class="atr">type</span>=<span class="val">"submit"</span><span class="tag">&gt;</span>Send<span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;/form&gt;</span></pre>
+        </div>
+        <div class="card">
+          <h4>Input Types</h4>
+          <ul>
+            <li><code>text</code> plain text</li>
+            <li><code>email</code> validates email</li>
+            <li><code>password</code> masked</li>
+            <li><code>number</code> numeric</li>
+            <li><code>checkbox</code> tick box</li>
+            <li><code>radio</code> one of group</li>
+            <li><code>file</code> upload</li>
+            <li><code>date</code> date picker</li>
+            <li><code>range</code> slider</li>
+            <li><code>hidden</code> invisible value</li>
+            <li><code>required</code> attr — validation</li>
+            <li><code>placeholder</code> — hint text</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accessibility -->
+    <div class="section">
+      <div class="section-label">Accessibility (a11y)</div>
+      <div class="grid-2">
+        <div class="note-card">
+          <strong>Always required:</strong> Every <code>&lt;img&gt;</code> needs an <code>alt</code> attribute. Empty alt (<code>alt=""</code>) for decorative images. Descriptive alt for informative images. Every form input needs a <code>&lt;label&gt;</code> linked by <code>for</code>/<code>id</code>. Use heading levels in order (h1 → h2 → h3).
+        </div>
+        <div class="card">
+          <h4>ARIA Attributes</h4>
+          <ul>
+            <li><code>aria-label</code> — text for screen readers</li>
+            <li><code>aria-labelledby</code> — points to label element</li>
+            <li><code>aria-hidden="true"</code> — hide from screen readers</li>
+            <li><code>aria-expanded</code> — toggleable state</li>
+            <li><code>role="button/dialog/alert"</code></li>
+            <li><code>tabindex="0"</code> — keyboard focusable</li>
+            <li><code>tabindex="-1"</code> — focusable via JS only</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key Attributes -->
+    <div class="section">
+      <div class="section-label">Key Attributes</div>
+      <div class="grid-3">
+        <div class="card">
+          <h4>Global Attrs</h4>
+          <ul>
+            <li><code>id</code> unique per page</li>
+            <li><code>class</code> CSS/JS hook</li>
+            <li><code>style</code> inline CSS</li>
+            <li><code>data-*</code> custom data</li>
+            <li><code>hidden</code> hide element</li>
+            <li><code>title</code> tooltip</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Table Elements</h4>
+          <ul>
+            <li><code>&lt;table&gt;</code> container</li>
+            <li><code>&lt;thead&gt; &lt;tbody&gt; &lt;tfoot&gt;</code></li>
+            <li><code>&lt;tr&gt;</code> table row</li>
+            <li><code>&lt;th&gt;</code> header cell</li>
+            <li><code>&lt;td&gt;</code> data cell</li>
+            <li><code>colspan / rowspan</code> merging</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Meta / Open Graph</h4>
+          <ul>
+            <li><code>og:title</code> social title</li>
+            <li><code>og:description</code></li>
+            <li><code>og:image</code> share image</li>
+            <li><code>og:url</code></li>
+            <li><code>twitter:card</code></li>
+            <li><code>robots</code> index/noindex</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ CSS ════════ -->
+  <div class="chapter ch-css" id="css">
+    <div class="chapter-header">
+      <span class="chapter-num">02</span>
+      <h2 class="chapter-title">CSS</h2>
+    </div>
+
+    <!-- Selectors -->
+    <div class="section">
+      <div class="section-label">Selectors &amp; Specificity</div>
+      <div class="grid-2">
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+            <span class="code-label">selectors.css</span>
+          </div>
+          <pre><span class="prop">*</span>            <span class="cmt">/* all elements */</span>
+<span class="prop">div</span>          <span class="cmt">/* tag */</span>
+<span class="prop">.class</span>       <span class="cmt">/* class */</span>
+<span class="prop">#id</span>          <span class="cmt">/* id */</span>
+<span class="prop">div &gt; p</span>      <span class="cmt">/* direct child */</span>
+<span class="prop">div p</span>        <span class="cmt">/* descendant */</span>
+<span class="prop">h1 + p</span>       <span class="cmt">/* adjacent sibling */</span>
+<span class="prop">a:hover</span>      <span class="cmt">/* pseudo-class */</span>
+<span class="prop">p::before</span>    <span class="cmt">/* pseudo-element */</span>
+<span class="prop">:not(.skip)</span>  <span class="cmt">/* negation */</span>
+<span class="prop">:nth-child(2)</span>
+<span class="prop">[attr="val"]</span> <span class="cmt">/* attribute */</span></pre>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:0">
+          <h4 style="margin-bottom:12px">Specificity (highest wins)</h4>
+          <div class="spec-row">
+            <span class="spec-badge" style="background:#3d1010;color:#ff6b4a">1000</span>
+            <span class="spec-code">style="..."</span>
+            <span class="spec-desc">inline style</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-badge" style="background:#1a1033;color:#c792ea">100</span>
+            <span class="spec-code">#id</span>
+            <span class="spec-desc">ID selector</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-badge" style="background:#0d1a1a;color:#4aff9e">10</span>
+            <span class="spec-code">.class / :hover / [attr]</span>
+            <span class="spec-desc">class / pseudo</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-badge" style="background:#1a1a1a;color:#7a7f96">1</span>
+            <span class="spec-code">tag / ::pseudo</span>
+            <span class="spec-desc">element</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-badge" style="background:#2d1a00;color:#ffc04a">!</span>
+            <span class="spec-code">!important</span>
+            <span class="spec-desc">overrides all — avoid</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Box Model -->
+    <div class="section">
+      <div class="section-label">Box Model</div>
+      <div class="grid-2">
+        <div class="card" style="display:flex;flex-direction:column">
+          <h4>Box Model Layers</h4>
+          <div class="box-model" style="flex:1">
+            <div class="bm-layer bm-margin">
+              <span class="bm-label" style="top:4px;left:8px;color:#4a4f66">margin <span class="ml">(space outside)</span></span>
+              <div class="bm-layer bm-border">
+                <span class="bm-label" style="top:4px;left:8px;color:#4a9eff88">border</span>
+                <div class="bm-layer bm-padding">
+                  <span class="bm-label" style="top:4px;left:8px;color:#4aff9e66">padding</span>
+                  <div class="bm-content">content</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+            <span class="code-label">box model</span>
+          </div>
+          <pre><span class="cmt">/* Always add at top of CSS */</span>
+<span class="prop">*</span> { box-sizing: <span class="kw">border-box</span>; }
+
+<span class="prop">.box</span> {
+  width: <span class="num">300px</span>;
+  height: <span class="num">200px</span>;
+  padding: <span class="num">20px</span>;
+  margin: <span class="num">16px</span> <span class="num">auto</span>;
+  border: <span class="num">2px</span> <span class="kw">solid</span> <span class="num">#333</span>;
+  border-radius: <span class="num">8px</span>;
+  overflow: <span class="kw">hidden</span>;
+}
+
+<span class="cmt">/* Shorthand: top right bottom left */</span>
+padding: <span class="num">8px</span> <span class="num">16px</span> <span class="num">8px</span> <span class="num">16px</span>;
+margin:  <span class="num">0</span> <span class="num">auto</span>;  <span class="cmt">/* center horizontally */</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flexbox -->
+    <div class="section">
+      <div class="section-label">Flexbox</div>
+      <div class="grid-2">
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+            <span class="code-label">flexbox.css</span>
+          </div>
+          <pre><span class="prop">.container</span> {
+  display: <span class="kw">flex</span>;
+  flex-direction: <span class="kw">row</span> | <span class="kw">column</span>;
+  justify-content: <span class="kw">flex-start</span> | <span class="kw">center</span>
+                 | <span class="kw">space-between</span> | <span class="kw">space-around</span>;
+  align-items: <span class="kw">stretch</span> | <span class="kw">center</span>
+             | <span class="kw">flex-start</span> | <span class="kw">flex-end</span>;
+  flex-wrap: <span class="kw">wrap</span>;
+  gap: <span class="num">16px</span>;
+}
+<span class="prop">.item</span> {
+  flex: <span class="num">1</span>;           <span class="cmt">/* grow to fill */</span>
+  flex: <span class="num">0 0</span> <span class="num">200px</span>;  <span class="cmt">/* fixed width */</span>
+  align-self: <span class="kw">center</span>; <span class="cmt">/* override parent */</span>
+  order: <span class="num">2</span>;          <span class="cmt">/* reorder visually */</span>
+}</pre>
+        </div>
+        <div class="card">
+          <h4>Quick Reference</h4>
+          <ul>
+            <li><code>justify-content</code> — main axis (horizontal by default)</li>
+            <li><code>align-items</code> — cross axis (vertical by default)</li>
+            <li><code>flex-direction: column</code> — stacks vertically</li>
+            <li><code>flex: 1</code> — grow &amp; fill available space</li>
+            <li><code>flex-wrap: wrap</code> — items wrap to new row</li>
+            <li><code>gap</code> — space between items</li>
+            <li><code>place-items: center</code> — center both axes</li>
+            <li>Use <code>margin: auto</code> on item to push it to one side</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="section">
+      <div class="section-label">CSS Grid</div>
+      <div class="grid-2">
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+            <span class="code-label">grid.css</span>
+          </div>
+          <pre><span class="prop">.grid</span> {
+  display: <span class="kw">grid</span>;
+  grid-template-columns: <span class="num">1fr</span> <span class="num">2fr</span> <span class="num">1fr</span>;
+  grid-template-rows: <span class="kw">auto</span>;
+  gap: <span class="num">20px</span>;
+  <span class="cmt">/* responsive auto-fit */</span>
+  grid-template-columns:
+    repeat(<span class="kw">auto-fit</span>, minmax(<span class="num">200px</span>, <span class="num">1fr</span>));
+}
+<span class="prop">.item</span> {
+  grid-column: <span class="num">1</span> / <span class="num">3</span>;   <span class="cmt">/* span 2 cols */</span>
+  grid-row: <span class="num">1</span> / <span class="num">3</span>;      <span class="cmt">/* span 2 rows */</span>
+}
+<span class="prop">.full-width</span> {
+  grid-column: <span class="num">1</span> / <span class="kw">-1</span>; <span class="cmt">/* span all cols */</span>
+}</pre>
+        </div>
+        <div class="card">
+          <h4>Grid Key Concepts</h4>
+          <ul>
+            <li><code>fr</code> — fractional unit (like flex)</li>
+            <li><code>repeat(3, 1fr)</code> — 3 equal columns</li>
+            <li><code>auto-fit</code> — fill row with as many as fit</li>
+            <li><code>auto-fill</code> — like auto-fit but keeps empty tracks</li>
+            <li><code>minmax(min, max)</code> — responsive column width</li>
+            <li><code>grid-column: span 2</code> — shorthand for spanning</li>
+            <li><code>grid-template-areas</code> — named layout zones</li>
+            <li><code>place-items: center</code> — centers in cell</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Responsive & Variables -->
+    <div class="section">
+      <div class="section-label">Responsive Design &amp; Variables</div>
+      <div class="grid-2">
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+            <span class="code-label">responsive.css</span>
+          </div>
+          <pre><span class="cmt">/* Mobile-first approach */</span>
+<span class="prop">.box</span> { font-size: <span class="num">14px</span>; }
+
+<span class="kw">@media</span> (min-width: <span class="num">768px</span>) {
+  <span class="prop">.box</span> { font-size: <span class="num">16px</span>; }
+}
+<span class="kw">@media</span> (min-width: <span class="num">1024px</span>) {
+  <span class="prop">.box</span> { font-size: <span class="num">18px</span>; }
+}
+
+<span class="cmt">/* Fluid sizing */</span>
+font-size: clamp(<span class="num">14px</span>, <span class="num">2vw</span>, <span class="num">20px</span>);
+width: min(<span class="num">100%</span>, <span class="num">600px</span>);
+height: <span class="num">100dvh</span>; <span class="cmt">/* dynamic vh */</span></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+            <span class="code-label">variables.css</span>
+          </div>
+          <pre><span class="cmt">/* Define on :root — global scope */</span>
+<span class="prop">:root</span> {
+  --primary: <span class="str">#0070f3</span>;
+  --text:    <span class="str">#111</span>;
+  --radius:  <span class="num">8px</span>;
+  --space:   <span class="num">1rem</span>;
+}
+<span class="prop">.btn</span> {
+  color: <span class="kw">var</span>(--primary);
+  border-radius: <span class="kw">var</span>(--radius);
+  <span class="cmt">/* Fallback value: */</span>
+  color: <span class="kw">var</span>(--missing, <span class="str">red</span>);
+}
+<span class="cmt">/* Dark mode */</span>
+<span class="kw">@media</span> (prefers-color-scheme: dark) {
+  <span class="prop">:root</span> { --text: <span class="str">#eee</span>; }
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Typography & Animation -->
+    <div class="section">
+      <div class="section-label">Typography &amp; Animation</div>
+      <div class="grid-2">
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+            <span class="code-label">typography.css</span>
+          </div>
+          <pre>font-family: <span class="str">'Inter'</span>, sans-serif;
+font-size: <span class="num">1rem</span>;      <span class="cmt">/* 16px default */</span>
+line-height: <span class="num">1.6</span>;
+font-weight: <span class="num">400</span> | <span class="num">500</span> | <span class="num">700</span>;
+letter-spacing: <span class="num">0.05em</span>;
+text-align: <span class="kw">left</span> | <span class="kw">center</span>;
+text-transform: <span class="kw">uppercase</span>;
+text-decoration: <span class="kw">none</span>;
+text-overflow: <span class="kw">ellipsis</span>; <span class="cmt">/* truncate */</span>
+white-space: <span class="kw">nowrap</span>;
+<span class="cmt">/* Web fonts */</span>
+<span class="kw">@import url</span>(<span class="str">'https://fonts.googleapis.com/...'</span>);</pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+            <span class="code-label">animation.css</span>
+          </div>
+          <pre><span class="cmt">/* Transitions */</span>
+<span class="prop">.btn</span> {
+  transition: transform <span class="num">0.2s</span> <span class="kw">ease</span>,
+              opacity <span class="num">0.2s</span>;
+}
+<span class="prop">.btn:hover</span> { transform: <span class="fn">translateY</span>(<span class="num">-2px</span>); }
+
+<span class="cmt">/* Keyframe animation */</span>
+<span class="kw">@keyframes</span> fadeIn {
+  <span class="kw">from</span> { opacity: <span class="num">0</span>; transform: <span class="fn">translateY</span>(<span class="num">10px</span>); }
+  <span class="kw">to</span>   { opacity: <span class="num">1</span>; transform: <span class="fn">translateY</span>(<span class="num">0</span>); }
+}
+<span class="prop">.el</span> { animation: fadeIn <span class="num">0.4s</span> <span class="kw">ease</span> forwards; }</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Positioning -->
+    <div class="section">
+      <div class="section-label">Position &amp; Display</div>
+      <div class="grid-2">
+        <div class="card">
+          <h4>position property</h4>
+          <ul>
+            <li><code>static</code> — default, normal flow</li>
+            <li><code>relative</code> — offset from own position</li>
+            <li><code>absolute</code> — removed from flow, relative to nearest positioned parent</li>
+            <li><code>fixed</code> — stays on screen while scrolling</li>
+            <li><code>sticky</code> — relative until scroll threshold</li>
+            <li>Use <code>top / right / bottom / left</code> to offset</li>
+            <li><code>z-index</code> — controls stacking order</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>display property</h4>
+          <ul>
+            <li><code>block</code> — full width, new line</li>
+            <li><code>inline</code> — flows with text</li>
+            <li><code>inline-block</code> — inline + sizing</li>
+            <li><code>flex</code> — flexbox container</li>
+            <li><code>grid</code> — grid container</li>
+            <li><code>none</code> — hide (removes from layout)</li>
+            <li><code>contents</code> — remove own box, keep children</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ JAVASCRIPT ════════ -->
+  <div class="chapter ch-js" id="js">
+    <div class="chapter-header">
+      <span class="chapter-num">03</span>
+      <h2 class="chapter-title">JavaScript</h2>
+    </div>
+
+    <!-- Variables & Types -->
+    <div class="section">
+      <div class="section-label">Variables &amp; Data Types</div>
+      <div class="grid-2">
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+            <span class="code-label">variables.js</span>
+          </div>
+          <pre><span class="kw">const</span> name = <span class="str">"Alice"</span>;  <span class="cmt">// immutable binding</span>
+<span class="kw">let</span>   count = <span class="num">0</span>;     <span class="cmt">// mutable</span>
+<span class="cmt">// var is outdated — avoid it</span>
+
+<span class="cmt">// 7 Primitive Types:</span>
+<span class="kw">string</span>    <span class="str">"hello"</span> | <span class="str">`Hello ${name}`</span>
+<span class="kw">number</span>    <span class="num">42</span> | <span class="num">3.14</span> | <span class="kw">NaN</span> | <span class="kw">Infinity</span>
+<span class="kw">boolean</span>   <span class="kw">true</span> | <span class="kw">false</span>
+<span class="kw">null</span>      intentional empty value
+<span class="kw">undefined</span> not yet assigned
+<span class="kw">symbol</span>    unique identifier
+<span class="kw">bigint</span>    <span class="num">9007199254740991n</span>
+
+<span class="cmt">// Type checking</span>
+<span class="kw">typeof</span> <span class="str">"hi"</span>   <span class="cmt">// "string"</span>
+<span class="kw">typeof</span> []     <span class="cmt">// "object" — use Array.isArray()</span>
+<span class="kw">typeof</span> <span class="kw">null</span>   <span class="cmt">// "object" — known JS quirk</span></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+            <span class="code-label">operators.js</span>
+          </div>
+          <pre><span class="cmt">// Always use === not ==</span>
+<span class="num">0</span> == <span class="str">""</span>   <span class="cmt">// true  (type coercion!)</span>
+<span class="num">0</span> === <span class="str">""</span>  <span class="cmt">// false (strict)</span>
+
+<span class="cmt">// Optional chaining</span>
+user?.address?.city  <span class="cmt">// no error if null</span>
+
+<span class="cmt">// Nullish coalescing</span>
+user.name ?? <span class="str">"Guest"</span> <span class="cmt">// fallback if null/undefined</span>
+
+<span class="cmt">// Logical assignment</span>
+a ||= <span class="str">"default"</span>  <span class="cmt">// set if falsy</span>
+a &&= <span class="fn">transform</span>(a) <span class="cmt">// set if truthy</span>
+a ??= <span class="str">"default"</span>  <span class="cmt">// set if null/undefined</span>
+
+<span class="cmt">// Spread / rest</span>
+<span class="kw">const</span> copy = [...arr, newItem];
+<span class="kw">const</span> merge = { ...obj1, ...obj2 };</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Functions -->
+    <div class="section">
+      <div class="section-label">Functions</div>
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+          <span class="code-label">functions.js</span>
+        </div>
+        <pre><span class="cmt">// Declaration (hoisted)</span>
+<span class="kw">function</span> <span class="fn">add</span>(a, b) { <span class="kw">return</span> a + b; }
+
+<span class="cmt">// Arrow (not hoisted, no own 'this')</span>
+<span class="kw">const</span> <span class="fn">add</span> = (a, b) => a + b;
+<span class="kw">const</span> <span class="fn">greet</span> = name => <span class="str">`Hello, ${name}!`</span>;
+
+<span class="cmt">// Default params</span>
+<span class="kw">const</span> <span class="fn">greet</span> = (name = <span class="str">"World"</span>) => <span class="str">`Hello, ${name}!`</span>;
+
+<span class="cmt">// Rest params</span>
+<span class="kw">const</span> <span class="fn">sum</span> = (...nums) => nums.<span class="fn">reduce</span>((a, b) => a + b, <span class="num">0</span>);
+
+<span class="cmt">// Closure — function remembers its outer scope</span>
+<span class="kw">function</span> <span class="fn">counter</span>() {
+  <span class="kw">let</span> count = <span class="num">0</span>;
+  <span class="kw">return</span> () => ++count;
+}
+<span class="kw">const</span> inc = <span class="fn">counter</span>();
+<span class="fn">inc</span>();  <span class="cmt">// 1</span>
+<span class="fn">inc</span>();  <span class="cmt">// 2</span>
+
+<span class="cmt">// IIFE (Immediately Invoked)</span>
+(() => { console.<span class="fn">log</span>(<span class="str">"runs immediately"</span>); })();</pre>
+      </div>
+    </div>
+
+    <!-- Arrays & Objects -->
+    <div class="section">
+      <div class="section-label">Arrays &amp; Objects</div>
+      <div class="grid-2">
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+            <span class="code-label">arrays.js</span>
+          </div>
+          <pre><span class="kw">const</span> nums = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>];
+
+nums.<span class="fn">map</span>(n => n * <span class="num">2</span>)         <span class="cmt">// [2,4,6,8,10]</span>
+nums.<span class="fn">filter</span>(n => n > <span class="num">2</span>)      <span class="cmt">// [3,4,5]</span>
+nums.<span class="fn">reduce</span>((a, b) => a + b, <span class="num">0</span>) <span class="cmt">// 15</span>
+nums.<span class="fn">find</span>(n => n > <span class="num">3</span>)         <span class="cmt">// 4</span>
+nums.<span class="fn">findIndex</span>(n => n > <span class="num">3</span>)    <span class="cmt">// 3</span>
+nums.<span class="fn">some</span>(n => n > <span class="num">4</span>)         <span class="cmt">// true</span>
+nums.<span class="fn">every</span>(n => n > <span class="num">0</span>)        <span class="cmt">// true</span>
+nums.<span class="fn">includes</span>(<span class="num">3</span>)              <span class="cmt">// true</span>
+nums.<span class="fn">slice</span>(<span class="num">1</span>, <span class="num">3</span>)              <span class="cmt">// [2,3] (no mutation)</span>
+nums.<span class="fn">splice</span>(<span class="num">1</span>, <span class="num">1</span>)             <span class="cmt">// removes idx 1 (mutates)</span>
+nums.<span class="fn">sort</span>((a, b) => a - b)    <span class="cmt">// ascending</span>
+nums.<span class="fn">flat</span>(<span class="num">2</span>)                  <span class="cmt">// flatten nested</span>
+nums.<span class="fn">flatMap</span>(n => [n, n * <span class="num">2</span>]) <span class="cmt">// map + flat</span>
+[...<span class="num">new</span> Set(nums)]             <span class="cmt">// remove duplicates</span></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+            <span class="code-label">objects.js</span>
+          </div>
+          <pre><span class="kw">const</span> user = { name: <span class="str">"Alice"</span>, age: <span class="num">30</span> };
+
+<span class="cmt">// Destructuring</span>
+<span class="kw">const</span> { name, age } = user;
+<span class="kw">const</span> { name: alias } = user;  <span class="cmt">// rename</span>
+<span class="kw">const</span> [first, ...rest] = arr;  <span class="cmt">// array destructure</span>
+
+<span class="cmt">// Spread — shallow copy/merge</span>
+<span class="kw">const</span> clone = { ...user };
+<span class="kw">const</span> updated = { ...user, age: <span class="num">31</span> };
+
+<span class="cmt">// Object methods</span>
+Object.<span class="fn">keys</span>(user)    <span class="cmt">// ["name","age"]</span>
+Object.<span class="fn">values</span>(user)  <span class="cmt">// ["Alice", 30]</span>
+Object.<span class="fn">entries</span>(user) <span class="cmt">// [["name","Alice"],["age",30]]</span>
+Object.<span class="fn">assign</span>({}, a, b)  <span class="cmt">// merge into target</span>
+Object.<span class="fn">freeze</span>(user)    <span class="cmt">// make immutable</span>
+
+<span class="cmt">// Computed keys</span>
+<span class="kw">const</span> key = <span class="str">"name"</span>;
+<span class="kw">const</span> obj = { [key]: <span class="str">"Alice"</span> };</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOM -->
+    <div class="section">
+      <div class="section-label">DOM Manipulation</div>
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+          <span class="code-label">dom.js</span>
+        </div>
+        <pre><span class="cmt">// Selecting elements</span>
+<span class="kw">const</span> el  = document.<span class="fn">querySelector</span>(<span class="str">"#app"</span>);       <span class="cmt">// first match</span>
+<span class="kw">const</span> all = document.<span class="fn">querySelectorAll</span>(<span class="str">".card"</span>);   <span class="cmt">// NodeList</span>
+<span class="kw">const</span> byId = document.<span class="fn">getElementById</span>(<span class="str">"app"</span>);
+
+<span class="cmt">// Reading / writing content</span>
+el.textContent = <span class="str">"Hello"</span>;         <span class="cmt">// safe text</span>
+el.innerHTML   = <span class="str">"&lt;b&gt;Hello&lt;/b&gt;"</span>;  <span class="cmt">// parses HTML</span>
+el.value        <span class="cmt">// for form inputs</span>
+
+<span class="cmt">// Attributes</span>
+el.<span class="fn">setAttribute</span>(<span class="str">"aria-label"</span>, <span class="str">"Close"</span>);
+el.<span class="fn">getAttribute</span>(<span class="str">"href"</span>);
+el.<span class="fn">removeAttribute</span>(<span class="str">"disabled"</span>);
+el.dataset.userId  <span class="cmt">// reads data-user-id=""</span>
+
+<span class="cmt">// Classes</span>
+el.classList.<span class="fn">add</span>(<span class="str">"active"</span>);
+el.classList.<span class="fn">remove</span>(<span class="str">"hidden"</span>);
+el.classList.<span class="fn">toggle</span>(<span class="str">"open"</span>);
+el.classList.<span class="fn">contains</span>(<span class="str">"active"</span>);  <span class="cmt">// boolean</span>
+
+<span class="cmt">// Styles</span>
+el.style.color = <span class="str">"red"</span>;
+el.style.setProperty(<span class="str">"--color"</span>, <span class="str">"#fff"</span>);
+
+<span class="cmt">// Creating / inserting / removing</span>
+<span class="kw">const</span> div = document.<span class="fn">createElement</span>(<span class="str">"div"</span>);
+div.textContent = <span class="str">"new!"</span>;
+el.<span class="fn">appendChild</span>(div);
+el.<span class="fn">prepend</span>(div);
+el.<span class="fn">insertAdjacentHTML</span>(<span class="str">"beforeend"</span>, <span class="str">"&lt;p&gt;hi&lt;/p&gt;"</span>);
+el.<span class="fn">remove</span>();
+el.parentNode.<span class="fn">removeChild</span>(el);</pre>
+      </div>
+    </div>
+
+    <!-- Events -->
+    <div class="section">
+      <div class="section-label">Events</div>
+      <div class="grid-2">
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+            <span class="code-label">events.js</span>
+          </div>
+          <pre><span class="cmt">// Add listener</span>
+el.<span class="fn">addEventListener</span>(<span class="str">"click"</span>, (e) => {
+  e.<span class="fn">preventDefault</span>();   <span class="cmt">// stop default</span>
+  e.<span class="fn">stopPropagation</span>(); <span class="cmt">// stop bubbling up</span>
+  console.<span class="fn">log</span>(e.target);   <span class="cmt">// element clicked</span>
+  console.<span class="fn">log</span>(e.currentTarget); <span class="cmt">// listener's el</span>
+});
+
+<span class="cmt">// Remove listener (needs named fn)</span>
+el.<span class="fn">removeEventListener</span>(<span class="str">"click"</span>, handler);
+
+<span class="cmt">// Common event types</span>
+<span class="str">"click"</span>    <span class="str">"dblclick"</span>  <span class="str">"contextmenu"</span>
+<span class="str">"input"</span>    <span class="str">"change"</span>    <span class="str">"submit"</span>    <span class="str">"focus"</span>
+<span class="str">"keydown"</span>  <span class="str">"keyup"</span>     <span class="str">"keypress"</span>
+<span class="str">"mouseover"</span>  <span class="str">"mouseout"</span>  <span class="str">"mousemove"</span>
+<span class="str">"scroll"</span>   <span class="str">"resize"</span>   <span class="str">"DOMContentLoaded"</span></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+            <span class="code-label">delegation.js</span>
+          </div>
+          <pre><span class="cmt">// Event delegation — one listener for many els</span>
+document.<span class="fn">querySelector</span>(<span class="str">".list"</span>)
+  .<span class="fn">addEventListener</span>(<span class="str">"click"</span>, (e) => {
+    <span class="kw">if</span> (e.target.<span class="fn">matches</span>(<span class="str">".item"</span>)) {
+      console.<span class="fn">log</span>(<span class="str">"clicked item"</span>, e.target);
+    }
+  });
+
+<span class="cmt">// Run code after DOM is ready</span>
+document.<span class="fn">addEventListener</span>(<span class="str">"DOMContentLoaded"</span>, () => {
+  <span class="cmt">// safe to query DOM here</span>
+});
+
+<span class="cmt">// Keyboard events</span>
+document.<span class="fn">addEventListener</span>(<span class="str">"keydown"</span>, (e) => {
+  <span class="kw">if</span> (e.key === <span class="str">"Escape"</span>) <span class="fn">closeModal</span>();
+  <span class="kw">if</span> (e.ctrlKey && e.key === <span class="str">"s"</span>) <span class="fn">save</span>();
+});</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Async -->
+    <div class="section">
+      <div class="section-label">Async JavaScript</div>
+      <div class="grid-2">
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+            <span class="code-label">async-await.js</span>
+          </div>
+          <pre><span class="cmt">// async/await — cleaner than .then()</span>
+<span class="kw">const</span> <span class="fn">fetchUser</span> = <span class="kw">async</span> (id) => {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> res  = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">`/api/user/${id}`</span>);
+    <span class="kw">if</span> (!res.ok) <span class="kw">throw new</span> Error(<span class="str">"Not found"</span>);
+    <span class="kw">const</span> data = <span class="kw">await</span> res.<span class="fn">json</span>();
+    <span class="kw">return</span> data;
+  } <span class="kw">catch</span> (err) {
+    console.<span class="fn">error</span>(err.message);
+  }
+};
+
+<span class="cmt">// Promise combinators</span>
+<span class="kw">await</span> Promise.<span class="fn">all</span>([p1, p2]);     <span class="cmt">// all must resolve</span>
+<span class="kw">await</span> Promise.<span class="fn">allSettled</span>([...]);  <span class="cmt">// all, even failures</span>
+<span class="kw">await</span> Promise.<span class="fn">race</span>([p1, p2]);    <span class="cmt">// first to resolve</span>
+<span class="kw">await</span> Promise.<span class="fn">any</span>([p1, p2]);     <span class="cmt">// first success</span></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+            <span class="code-label">storage.js</span>
+          </div>
+          <pre><span class="cmt">// localStorage — persists after close</span>
+localStorage.<span class="fn">setItem</span>(<span class="str">"key"</span>, JSON.<span class="fn">stringify</span>(val));
+<span class="kw">const</span> val = JSON.<span class="fn">parse</span>(localStorage.<span class="fn">getItem</span>(<span class="str">"key"</span>));
+localStorage.<span class="fn">removeItem</span>(<span class="str">"key"</span>);
+localStorage.<span class="fn">clear</span>();
+
+<span class="cmt">// sessionStorage — cleared on tab close</span>
+sessionStorage.<span class="fn">setItem</span>(<span class="str">"token"</span>, <span class="str">"abc"</span>);
+
+<span class="cmt">// JSON helpers</span>
+JSON.<span class="fn">stringify</span>(obj, <span class="kw">null</span>, <span class="num">2</span>);  <span class="cmt">// pretty print</span>
+JSON.<span class="fn">parse</span>(str);                <span class="cmt">// string → object</span>
+
+<span class="cmt">// Timers</span>
+<span class="fn">setTimeout</span>(() => {}, <span class="num">1000</span>);    <span class="cmt">// run once after 1s</span>
+<span class="fn">setInterval</span>(() => {}, <span class="num">1000</span>);  <span class="cmt">// repeat every 1s</span>
+<span class="fn">clearTimeout</span>(id);
+<span class="fn">clearInterval</span>(id);</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modules & Error Handling -->
+    <div class="section">
+      <div class="section-label">Modules &amp; Error Handling</div>
+      <div class="grid-2">
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+            <span class="code-label">modules.js</span>
+          </div>
+          <pre><span class="cmt">// Named exports</span>
+<span class="kw">export const</span> PI = <span class="num">3.14</span>;
+<span class="kw">export function</span> <span class="fn">add</span>(a, b) { <span class="kw">return</span> a + b; }
+
+<span class="cmt">// Default export</span>
+<span class="kw">export default function</span> <span class="fn">main</span>() {}
+
+<span class="cmt">// Importing</span>
+<span class="kw">import</span> main <span class="kw">from</span> <span class="str">'./main.js'</span>;
+<span class="kw">import</span> { PI, add } <span class="kw">from</span> <span class="str">'./utils.js'</span>;
+<span class="kw">import</span> * <span class="kw">as</span> utils <span class="kw">from</span> <span class="str">'./utils.js'</span>;
+
+<span class="cmt">// Dynamic import (lazy load)</span>
+<span class="kw">const</span> mod = <span class="kw">await</span> <span class="kw">import</span>(<span class="str">'./heavy.js'</span>);
+
+<span class="cmt">// In HTML: type="module"</span>
+<span class="tag">&lt;script</span> <span class="atr">type</span>=<span class="val">"module"</span> <span class="atr">src</span>=<span class="val">"app.js"</span><span class="tag">&gt;&lt;/script&gt;</span></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+            <span class="code-label">errors.js</span>
+          </div>
+          <pre><span class="cmt">// try / catch / finally</span>
+<span class="kw">try</span> {
+  <span class="kw">const</span> data = JSON.<span class="fn">parse</span>(badString);
+} <span class="kw">catch</span> (e) {
+  console.<span class="fn">error</span>(e.message);
+} <span class="kw">finally</span> {
+  <span class="cmt">// runs regardless</span>
+}
+
+<span class="cmt">// Custom errors</span>
+<span class="kw">class</span> <span class="fn">AppError</span> <span class="kw">extends</span> Error {
+  <span class="fn">constructor</span>(msg, code) {
+    <span class="kw">super</span>(msg);
+    <span class="kw">this</span>.code = code;
+  }
+}
+<span class="kw">throw new</span> <span class="fn">AppError</span>(<span class="str">"Not found"</span>, <span class="num">404</span>);
+
+<span class="cmt">// Console methods</span>
+console.<span class="fn">log / error / warn / table / time</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tips -->
+    <div class="section">
+      <div class="section-label">Best Practices</div>
+      <div class="grid-2">
+        <div class="note-card">
+          <strong>Do:</strong> Use <code>===</code> always. Use <code>const</code> by default, <code>let</code> when needed. Use semantic HTML before adding ARIA. Mobile-first CSS. Destructure objects and arrays. Handle errors in every async function. Use <code>defer</code> on script tags.
+        </div>
+        <div class="warn-card">
+          <strong>Avoid:</strong> <code>var</code>, <code>==</code>, <code>!important</code>, inline event handlers (<code>onclick=""</code>), <code>innerHTML</code> with user input (XSS risk), blocking the main thread with heavy sync code, forgetting <code>alt</code> on images.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  HTML · CSS · JavaScript — Complete Reference &nbsp;·&nbsp; Everything you need to build for the web
+</footer>
+
+</body>
+</html>
